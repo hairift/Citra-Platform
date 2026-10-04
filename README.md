@@ -9,15 +9,77 @@ computer vision dan deep learning.
 
 ## DAFTAR ISI
 
-1. [Fitur Utama](#fitur-utama)
-2. [Arsitektur](#arsitektur)
-3. [Struktur Project](#struktur-project)
-4. [Instalasi (Laragon + Windows)](#instalasi-laragon--windows)
-5. [Menjalankan Aplikasi](#menjalankan-aplikasi)
-6. [Pipeline Dataset & Model AI](#pipeline-dataset--model-ai)
-7. [Akun Demo](#akun-demo)
-8. [Referensi API](#referensi-api)
-9. [Troubleshooting](#troubleshooting)
+1. [Tampilan Aplikasi](#tampilan-aplikasi)
+2. [Fitur Utama](#fitur-utama)
+3. [Arsitektur](#arsitektur)
+4. [Struktur Project](#struktur-project)
+5. [Instalasi (Laragon + Windows)](#instalasi-laragon--windows)
+6. [Menjalankan Aplikasi](#menjalankan-aplikasi)
+7. [Pipeline Dataset & Model AI](#pipeline-dataset--model-ai)
+8. [Akun Demo](#akun-demo)
+9. [Referensi API](#referensi-api)
+10. [Troubleshooting](#troubleshooting)
+
+---
+
+## TAMPILAN APLIKASI
+
+Tangkapan layar berikut diambil langsung dari aplikasi yang berjalan
+(`http://localhost:8000`) dengan data demo yang tersedia di database.
+
+### Beranda (Landing Page)
+
+Halaman publik yang memperkenalkan platform, lima karakter Tari Topeng, dan
+statistik ekstraksi gerakan.
+
+![Beranda CITRA](docs/images/web-beranda.png)
+
+### Halaman Masuk
+
+![Halaman masuk CITRA](docs/images/web-login.png)
+
+### Dashboard
+
+Ringkasan progres pengguna: total skor, jumlah sesi, waktu latihan, level,
+progres 7 hari terakhir, dan penguasaan lima karakter.
+
+![Dashboard CITRA](docs/images/web-dashboard.png)
+
+### Mode Latihan
+
+Antarmuka penilaian gerakan real-time: umpan kamera, skor Wiraga·Wirama·Wirasa,
+statistik sesi, pemilih fokus gerakan, dan umpan balik per-sendi.
+
+![Mode Latihan CITRA](docs/images/web-latihan.png)
+
+### Tutorial
+
+Kurikulum lima karakter dan 29 gerakan, lengkap dengan pemutar video maestro.
+
+![Halaman tutorial CITRA](docs/images/web-tutorial.png)
+
+### Dataset AI
+
+Statistik ekstraksi titik sendi, segmentasi gerakan otomatis, dan galeri frame
+beranotasi — semuanya dari data nyata hasil `build_dataset.py`.
+
+![Halaman dataset CITRA](docs/images/web-dataset.png)
+
+### Leaderboard
+
+Peringkat pengguna per karakter dan per periode, dengan podium tiga teratas.
+
+![Leaderboard CITRA](docs/images/web-leaderboard.png)
+
+### Riwayat Latihan
+
+Daftar sesi latihan yang dapat difilter berdasarkan karakter dan periode.
+
+![Riwayat latihan CITRA](docs/images/web-riwayat.png)
+
+### Profil
+
+![Profil pengguna CITRA](docs/images/web-profil.png)
 
 ---
 
@@ -134,6 +196,9 @@ citra-platform/
 ├── database/
 │   ├── citra_db_full.sql             # Dump lengkap (skema + data) → phpMyAdmin
 │   └── citra_db_schema.sql           # Skema saja
+│
+├── docs/
+│   └── images/                       # Tangkapan layar & visual kerangka tulang
 │
 └── README.md
 ```
@@ -341,6 +406,28 @@ python build_dataset.py --annotate-every 10 --max-annotated 140
 | klana_latihan_sesi1 | latihan | 2.746 | 100,0% | 158 | 7:39 |
 | klana_latihan_sesi2 | latihan | 2.697 | 100,0% | 155 | 7:36 |
 | **TOTAL** | | **11.104** | **99,98%** | **634** | **30:21** |
+
+### Tampilan kerangka tulang (hasil ekstraksi titik sendi)
+
+Setiap frame video diproses MediaPipe Holistic: 33 titik sendi tubuh, 12 sudut
+persendian (siku, lutut, pergelangan), orientasi tubuh, dan landmark tangan.
+Gambar berikut adalah keluaran nyata pipeline — kerangka tulang (skeleton)
+tergambar di atas penari beserta label sendi berbahasa Indonesia
+(`bahu.ki`, `siku.ka`, `pinggul.ka`, `lutut.ki`, dst.) dan nilai sudut tiap sendi.
+
+**Pose berdiri (smoke test ekstraksi):**
+
+![Kerangka tulang — pose berdiri](docs/images/kerangka-tulang-smoke.png)
+
+**Pose Tari Topeng Klana:**
+
+![Kerangka tulang — pose Klana](docs/images/kerangka-tulang-klana.png)
+
+**Rangkaian gerakan sepanjang tarian** (frame maestro kamera 1 pada t = 0,00 s
+hingga 176,00 s) — memperlihatkan kerangka yang konsisten terdeteksi di setiap
+fase gerakan:
+
+![Montase kerangka tulang sepanjang tarian](docs/images/kerangka-tulang-montase.png)
 
 ### 2. Impor dataset ke database
 
