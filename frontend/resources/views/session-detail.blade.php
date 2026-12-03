@@ -55,25 +55,28 @@
     <div class="panel mb-3">
         <div class="row-between">
             <div class="row">
-                <div class="list-icon" style="width:56px;height:56px;font-size:1.6rem;">
-                    {{ $session->karakter_icon }}
+                <div class="list-icon" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
+                    <x-karakter-mask :slug="$session->karakter" :size="40" :alt="$session->karakter_name" />
                 </div>
                 <div>
                     <h1 style="font-size:1.4rem;font-weight:700;">{{ $session->title }}</h1>
-                    <div class="list-meta">
-                        📅 {{ $session->created_at?->translatedFormat('d F Y, H:i') }}
-                        · ⏳ {{ $session->duration_for_humans }}
-                        · 🎯 akurasi {{ $session->accuracy }}%
+                    <div class="list-meta" style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                        <span>{{ $session->created_at?->translatedFormat('d F Y, H:i') }}</span>
+                        <span>·</span>
+                        <span>{{ $session->duration_for_humans }}</span>
+                        <span>·</span>
+                        <span>akurasi {{ $session->accuracy }}%</span>
                         @if ($session->best_streak > 0)
-                            · 🔥 streak {{ $session->best_streak }}
+                            <span>·</span>
+                            <span style="display:inline-flex;align-items:center;gap:0.25rem;"><x-citra-icon name="flame" :size="13" /> streak {{ $session->best_streak }}</span>
                         @endif
                     </div>
                 </div>
             </div>
             <div class="row">
                 <a href="{{ route('practice', ['karakter' => $session->karakter, 'gerakan' => $session->gerakan]) }}"
-                   class="btn btn-primary">🔄 Ulangi Latihan</a>
-                <a href="{{ route('history') }}" class="btn btn-secondary">← Kembali</a>
+                   class="btn btn-primary"><x-citra-icon name="play" :size="15" color="#FFFFFF" /> Ulangi Latihan</a>
+                <a href="{{ route('history') }}" class="btn btn-secondary"><x-citra-icon name="chevron_l" :size="15" color="#FFFFFF" /> Kembali</a>
             </div>
         </div>
     </div>
@@ -116,7 +119,7 @@
             {{-- Performance chart --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">📈 Grafik Performa Sesi</h3>
+                    <h3 class="section-title"><x-citra-icon name="chart" :size="18" /> Grafik Performa Sesi</h3>
                     @if (count($session->score_series ?? []))
                         <span class="badge badge-soft">{{ count($session->score_series) }} sampel</span>
                     @endif
@@ -133,7 +136,7 @@
                             @endphp
                             <div class="series-bar" style="height:0%;"
                                  data-height="{{ max(2, round($total)) }}"
-                                 title="{{ $point['t'] ?? 0 }}s — {{ round($total) }}"></div>
+                                 title="{{ $point['t'] ?? 0 }}s: {{ round($total) }}"></div>
                         @endforeach
                     </div>
                     <div class="row-between mt-2 fs-xs muted">
@@ -142,7 +145,7 @@
                     </div>
                 @else
                     <div class="empty-state" style="padding:2rem 1rem;">
-                        <div class="icon">📉</div>
+                        <div class="icon" style="display:flex;justify-content:center;"><x-citra-icon name="chart" :size="34" color="#6B6B6B" /></div>
                         <p class="fs-sm">
                             Grafik per-detik tersedia untuk sesi yang direkam dengan
                             server AI aktif.
@@ -154,10 +157,10 @@
             {{-- Comparison with previous session --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">📊 Perbandingan dengan Sesi Sebelumnya</h3>
+                    <h3 class="section-title"><x-citra-icon name="chart" :size="18" /> Perbandingan dengan Sesi Sebelumnya</h3>
                     @if ($previousSession)
                         <a href="{{ route('history.show', $previousSession->id) }}" class="panel-link">
-                            Lihat sesi sebelumnya →
+                            Lihat sesi sebelumnya
                         </a>
                     @endif
                 </div>
@@ -171,7 +174,7 @@
                                     {{ $item['delta'] > 0 ? '+' : '' }}{{ $item['delta'] }}
                                 </div>
                                 <div class="fs-xs dim">
-                                    {{ $item['previous'] }} → {{ $item['current'] }}
+                                    {{ $item['previous'] }} &rarr; {{ $item['current'] }}
                                 </div>
                             </div>
                         @endforeach
@@ -188,7 +191,7 @@
             {{-- Timeline --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">⏱️ Timeline Feedback</h3>
+                    <h3 class="section-title"><x-citra-icon name="clock" :size="18" /> Timeline Feedback</h3>
                 </div>
 
                 @if (count($session->timeline ?? []))
@@ -219,12 +222,12 @@
             {{-- AI feedback --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">🤖 Feedback AI</h3>
+                    <h3 class="section-title"><x-citra-icon name="activity" :size="18" /> Feedback AI</h3>
                 </div>
                 @forelse ($session->feedback ?? [] as $item)
                     @php $text = is_array($item) ? ($item['message'] ?? '') : $item; @endphp
                     <div class="list-item mb-1" style="align-items:flex-start;">
-                        <span style="font-size:1rem;">💡</span>
+                        <span style="display:inline-flex;margin-top:2px;"><x-citra-icon name="info" :size="16" /></span>
                         <div class="fs-sm" style="line-height:1.55;">{{ $text }}</div>
                     </div>
                 @empty
@@ -235,7 +238,7 @@
             {{-- Session stats --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">📋 Statistik Sesi</h3>
+                    <h3 class="section-title"><x-citra-icon name="history" :size="18" /> Statistik Sesi</h3>
                 </div>
                 <div class="stat-row">
                     <span class="muted">Frame Dianalisis</span>
@@ -266,7 +269,7 @@
             {{-- Per-joint breakdown --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">🦴 Analisis Per Sendi</h3>
+                    <h3 class="section-title"><x-citra-icon name="angle" :size="18" /> Analisis Per Sendi</h3>
                 </div>
                 @forelse ($jointScores as $joint)
                     <div class="mb-2">
@@ -291,7 +294,10 @@
             @if (!empty($karakterMeta))
                 <div class="panel">
                     <div class="panel-header">
-                        <h3 class="section-title">{{ $karakterMeta['icon'] }} Tentang {{ $karakterMeta['name'] }}</h3>
+                        <h3 class="section-title">
+                            <x-karakter-mask :slug="$session->karakter" :size="24" :alt="$karakterMeta['name']" />
+                            Tentang {{ $karakterMeta['name'] }}
+                        </h3>
                     </div>
                     <p class="fs-sm muted" style="line-height:1.65;">{{ $karakterMeta['filosofi'] }}</p>
                     <div class="row mt-2">
@@ -299,7 +305,9 @@
                         <span class="badge badge-soft">{{ $karakterMeta['difficulty'] }}</span>
                     </div>
                     <a href="{{ route('tutorial', ['karakter' => $session->karakter]) }}"
-                       class="btn btn-secondary btn-sm btn-block mt-2">📚 Buka Tutorial</a>
+                       class="btn btn-secondary btn-sm btn-block mt-2">
+                        <x-citra-icon name="book" :size="15" color="#FFFFFF" /> Buka Tutorial
+                    </a>
                 </div>
             @endif
         </div>

@@ -58,10 +58,10 @@ class DashboardController extends Controller
             ?? MaestroReference::published()->maestro()->withVideo()->ordered()->first();
 
         $quickActions = [
-            ['title' => 'Mulai Latihan', 'desc' => 'Latih gerakan dengan AI real-time', 'icon' => '🎭', 'route' => 'practice',    'color' => '#E85A20'],
-            ['title' => 'Tutorial',      'desc' => 'Pelajari gerakan dari maestro',    'icon' => '📚', 'route' => 'tutorial',    'color' => '#3B82F6'],
-            ['title' => 'Leaderboard',   'desc' => 'Bandingkan skor Anda',             'icon' => '🏆', 'route' => 'leaderboard', 'color' => '#22C55E'],
-            ['title' => 'Riwayat',       'desc' => 'Tinjau sesi latihan sebelumnya',   'icon' => '📋', 'route' => 'history',     'color' => '#8B5CF6'],
+            ['title' => 'Mulai Latihan', 'desc' => 'Latih gerakan dengan AI real-time', 'icon' => 'klana',   'route' => 'practice',    'color' => '#E85A20'],
+            ['title' => 'Tutorial',      'desc' => 'Pelajari gerakan dari maestro',    'icon' => 'book',    'route' => 'tutorial',    'color' => '#3B82F6'],
+            ['title' => 'Leaderboard',   'desc' => 'Bandingkan skor Anda',             'icon' => 'trophy',  'route' => 'leaderboard', 'color' => '#22C55E'],
+            ['title' => 'Riwayat',       'desc' => 'Tinjau sesi latihan sebelumnya',   'icon' => 'history', 'route' => 'history',     'color' => '#8B5CF6'],
         ];
 
         return view('dashboard', compact(

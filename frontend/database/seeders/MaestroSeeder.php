@@ -109,16 +109,16 @@ class MaestroSeeder extends Seeder
     {
         return [
             'sembahan' => [
-                ['icon' => '⏱️', 'title' => 'Durasi', 'text' => 'Tahan posisi sembahan selama 4-8 hitungan gamelan'],
-                ['icon' => '🎵', 'title' => 'Irama', 'text' => 'Mulai bersamaan dengan bunyi gong pembuka'],
-                ['icon' => '👁️', 'title' => 'Fokus', 'text' => 'Jaga konsentrasi dan kekhusyukan selama gerakan'],
-                ['icon' => '✨', 'title' => 'Kualitas', 'text' => 'Gerakan halus dan mengalir, tidak patah-patah'],
+                ['icon' => 'clock', 'title' => 'Durasi', 'text' => 'Tahan posisi sembahan selama 4-8 hitungan gamelan'],
+                ['icon' => 'music', 'title' => 'Irama', 'text' => 'Mulai bersamaan dengan bunyi gong pembuka'],
+                ['icon' => 'eye', 'title' => 'Fokus', 'text' => 'Jaga konsentrasi dan kekhusyukan selama gerakan'],
+                ['icon' => 'activity', 'title' => 'Kualitas', 'text' => 'Gerakan halus dan mengalir, tidak patah-patah'],
             ],
             'tanjak_klana' => [
-                ['icon' => '💪', 'title' => 'Kekuatan', 'text' => 'Gunakan otot paha untuk menahan kuda-kuda rendah'],
-                ['icon' => '📐', 'title' => 'Sudut Lutut', 'text' => 'Target sudut lutut sekitar 120-140 derajat'],
-                ['icon' => '🔥', 'title' => 'Karakter', 'text' => 'Klana harus terlihat angkuh - jangan ragu membuka badan'],
-                ['icon' => '⚖️', 'title' => 'Stabilitas', 'text' => 'Jaga berat badan merata, jangan condong ke satu sisi'],
+                ['icon' => 'shield', 'title' => 'Kekuatan', 'text' => 'Gunakan otot paha untuk menahan kuda-kuda rendah'],
+                ['icon' => 'angle', 'title' => 'Sudut Lutut', 'text' => 'Target sudut lutut sekitar 120-140 derajat'],
+                ['icon' => 'flame', 'title' => 'Karakter', 'text' => 'Klana harus terlihat angkuh - jangan ragu membuka badan'],
+                ['icon' => 'balance', 'title' => 'Stabilitas', 'text' => 'Jaga berat badan merata, jangan condong ke satu sisi'],
             ],
         ];
     }
@@ -141,9 +141,9 @@ class MaestroSeeder extends Seeder
     private function genericTips(array $karakter, array $gerakan): array
     {
         return [
-            ['icon' => '⏱️', 'title' => 'Durasi', 'text' => $gerakan['hitungan'].' hitungan gamelan'],
-            ['icon' => '🎭', 'title' => 'Karakter', 'text' => $karakter['name'].' - '.$karakter['difficulty']],
-            ['icon' => '🎵', 'title' => 'Tempo', 'text' => $karakter['tempo'][0].'-'.$karakter['tempo'][1].' BPM'],
+            ['icon' => 'clock', 'title' => 'Durasi', 'text' => $gerakan['hitungan'].' hitungan gamelan'],
+            ['icon' => $karakter['icon'] ?? 'mask', 'title' => 'Karakter', 'text' => $karakter['name'].' - '.$karakter['difficulty']],
+            ['icon' => 'music', 'title' => 'Tempo', 'text' => $karakter['tempo'][0].'-'.$karakter['tempo'][1].' BPM'],
         ];
     }
 }

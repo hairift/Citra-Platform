@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>CITRA - Daftar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>CITRA | Daftar</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-citra.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -17,7 +18,7 @@
             --error-red: #EF4444;
         }
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0a05 100%);
             min-height: 100vh;
             display: flex;
@@ -25,36 +26,40 @@
             justify-content: center;
             padding: 2rem;
         }
+        :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
+        button { cursor: pointer; }
         .auth-container {
             width: 100%;
             max-width: 420px;
             background: var(--bg-card);
             border-radius: 24px;
             padding: 2.5rem;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.06);
             box-shadow: 0 25px 50px rgba(0,0,0,0.5);
         }
         .logo {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             margin-bottom: 2rem;
             color: var(--text-white);
             text-decoration: none;
         }
         .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #E85A20 0%, #FF8C42 100%);
+            width: 46px;
+            height: 46px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(232,90,32,0.45);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            padding: 4px;
         }
+        .logo-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .auth-title {
             text-align: center;
             font-size: 1.5rem;
@@ -160,16 +165,36 @@
             text-align: center;
             margin-top: 1rem;
         }
-        .terms-text a {
+        .terms-btn {
+            background: none;
+            border: none;
             color: var(--primary-orange);
-            text-decoration: none;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 0;
         }
+        .terms-btn:hover { text-decoration: underline; }
+        .info-modal {
+            position: fixed; inset: 0; z-index: 500;
+            background: rgba(0,0,0,0.75);
+            display: none; align-items: center; justify-content: center; padding: 1.5rem;
+        }
+        .info-modal.open { display: flex; }
+        .info-card {
+            background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; max-width: 420px; width: 100%; padding: 1.5rem;
+            color: var(--text-white);
+        }
+        .info-card h2 { font-size: 1.05rem; margin-bottom: 0.55rem; }
+        .info-card p { font-size: 0.86rem; color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
     <div class="auth-container">
         <a href="{{ url('/') }}" class="logo">
-            <div class="logo-icon">C</div>
+            <div class="logo-icon">
+                <img src="{{ asset('img/logo-citra.png') }}" alt="Logo Topeng Panji CITRA" width="38" height="38">
+            </div>
             <span>CITRA</span>
         </a>
 
@@ -187,26 +212,26 @@
         <form method="POST" action="{{ route('register') }}">
             @csrf
             <div class="form-group">
-                <label class="form-label">Nama Lengkap</label>
-                <input type="text" name="name" class="form-input" placeholder="Masukkan nama lengkap" value="{{ old('name') }}" required>
+                <label class="form-label" for="regName">Nama Lengkap</label>
+                <input id="regName" type="text" name="name" class="form-input" placeholder="Masukkan nama lengkap" value="{{ old('name') }}" required autocomplete="name">
             </div>
             <div class="form-group">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-input" placeholder="nama@email.com" value="{{ old('email') }}" required>
+                <label class="form-label" for="regEmail">Email</label>
+                <input id="regEmail" type="email" name="email" class="form-input" placeholder="nama@email.com" value="{{ old('email') }}" required autocomplete="email">
             </div>
             <div class="form-group">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-input" placeholder="Minimal 8 karakter" required>
+                <label class="form-label" for="regPassword">Password</label>
+                <input id="regPassword" type="password" name="password" class="form-input" placeholder="Minimal 8 karakter" required autocomplete="new-password">
             </div>
             <div class="form-group">
-                <label class="form-label">Konfirmasi Password</label>
-                <input type="password" name="password_confirmation" class="form-input" placeholder="Ulangi password" required>
+                <label class="form-label" for="regPasswordConfirm">Konfirmasi Password</label>
+                <input id="regPasswordConfirm" type="password" name="password_confirmation" class="form-input" placeholder="Ulangi password" required autocomplete="new-password">
             </div>
             <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
         </form>
 
         <p class="terms-text">
-            Dengan mendaftar, Anda menyetujui <a href="#">Syarat & Ketentuan</a> kami.
+            Dengan mendaftar, Anda menyetujui <button type="button" class="terms-btn" id="termsBtn">Syarat & Ketentuan</button> kami.
         </p>
 
         <div class="divider"><span>atau</span></div>
@@ -215,5 +240,25 @@
             Sudah punya akun? <a href="{{ route('login') }}">Masuk</a>
         </div>
     </div>
+
+    <div class="info-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+        <div class="info-card">
+            <h2 id="termsTitle">Syarat & Privasi CITRA</h2>
+            <p>Analisis gerakan kamera berjalan lokal di browser. Server hanya menyimpan koordinat titik sendi, skor latihan, dan profil pengguna untuk kebutuhan pembelajaran. Anda dapat mengunduh maupun menghapus riwayat latihan kapan saja dari halaman Pengaturan.</p>
+            <div style="display:flex;gap:0.65rem;">
+                <a href="{{ route('about') }}#privasi" class="btn" style="background:rgba(255,255,255,0.08);text-decoration:none;">Detail Privasi</a>
+                <button type="button" class="btn btn-primary" id="termsClose">Tutup</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const modal = document.getElementById('termsModal');
+            document.getElementById('termsBtn')?.addEventListener('click', () => modal?.classList.add('open'));
+            document.getElementById('termsClose')?.addEventListener('click', () => modal?.classList.remove('open'));
+            modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('open'); });
+        })();
+    </script>
 </body>
 </html>

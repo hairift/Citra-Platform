@@ -29,10 +29,15 @@ Tangkapan layar berikut diambil langsung dari aplikasi yang berjalan
 
 ### Beranda (Landing Page)
 
-Halaman publik yang memperkenalkan platform, lima karakter Tari Topeng, dan
-statistik ekstraksi gerakan.
+Halaman publik yang memperkenalkan platform, lima karakter topeng Cirebon (Panji, Samba, Rumyang, Tumenggung, Klana) dengan aset topeng transparan, dan statistik ekstraksi gerakan.
 
 ![Beranda CITRA](docs/images/web-beranda.png)
+
+### Tentang Platform
+
+Halaman informasi latar belakang, pameran topeng Panca Wanda, kerangka penilaian Wiraga-Wirama-Wirasa, arsitektur model deep learning, dan kebijakan privasi.
+
+![Halaman tentang CITRA](docs/images/web-about.png)
 
 ### Halaman Masuk
 
@@ -61,7 +66,7 @@ Kurikulum lima karakter dan 29 gerakan, lengkap dengan pemutar video maestro.
 ### Dataset AI
 
 Statistik ekstraksi titik sendi, segmentasi gerakan otomatis, dan galeri frame
-beranotasi — semuanya dari data nyata hasil `build_dataset.py`.
+beranotasi dari data nyata hasil `build_dataset.py`.
 
 ![Halaman dataset CITRA](docs/images/web-dataset.png)
 
@@ -144,9 +149,9 @@ Daftar sesi latihan yang dapat difilter berdasarkan karakter dan periode.
 oleh migrasi Laravel; Flask membaca/menulis tabel yang sama lewat SQLAlchemy dan
 **tidak pernah** memanggil `db.create_all()`.
 
-**Mode offline:** jika server Flask tidak berjalan, Mode Latihan tetap berfungsi —
-deteksi pose dan penilaian sudut sendi berjalan di browser memakai keyframes yang
-disajikan Laravel. Server Flask menambahkan lapisan deep learning di atasnya.
+**Mode offline:** jika server Flask tidak berjalan, Mode Latihan tetap berfungsi.
+Deteksi pose dan penilaian sudut sendi berjalan langsung di browser memakai keyframes yang
+disajikan Laravel, sementara server Flask menambahkan lapisan deep learning di atasnya.
 
 ---
 
@@ -181,14 +186,17 @@ citra-platform/
 │   │   ├── Console/Commands/SyncDataset.php
 │   │   ├── Http/Controllers/         # Dashboard, Practice, Tutorial, ...
 │   │   ├── Models/                   # User, PracticeSession, MaestroReference, ...
-│   │   └── Services/                 # StatsService, AchievementService, AiBackendService
+│   │   ├── Services/                 # StatsService, AchievementService, AiBackendService
+│   │   └── Support/CitraIcon.php     # Helper ikon SVG modern & aset topeng PNG
 │   ├── config/citra.php              # ★ Sumber kebenaran: karakter, gerakan, bobot
 │   ├── database/migrations/
 │   ├── database/seeders/
 │   ├── public/
+│   │   ├── img/                      # Logo topeng Panji, favicon, dan PNG transparan 5 topeng
 │   │   ├── videos/maestro/           # Video web 720p + poster
 │   │   └── pose-frames/klana/frames/ # Frame beranotasi (publik)
 │   ├── resources/views/
+│   │   ├── components/               # citra-icon & karakter-mask Blade components
 │   │   ├── layouts/app.blade.php     # Shell aplikasi
 │   │   └── partials/                 # styles, sidebar, topbar, flash, scripts
 │   └── routes/{web,api}.php
@@ -212,17 +220,17 @@ citra-platform/
 - **PHP 8.2+** dengan ekstensi `pdo_mysql`, `mbstring`, `fileinfo`, `openssl`
 - **Composer**
 - **Python 3.10 / 3.11** (TensorFlow 2.15 belum mendukung 3.12+)
-- **Node.js 18+** (opsional — hanya untuk Vite/Tailwind)
-- **FFmpeg** (opsional — untuk transcoding video maestro baru)
+- **Node.js 18+** (opsional, untuk Vite/Tailwind)
+- **FFmpeg** (opsional, untuk transcoding video maestro baru)
 
 ---
 
 ### 1. Konfigurasi MySQL Laragon
 
-> **Catatan penting:** jika di komputer Anda sudah ada service Windows **MySQL80**
-> (installer MySQL terpisah), service itu memakai port **3306** dan MySQL Laragon
-> tidak bisa jalan. Pada instalasi ini MySQL Laragon dipindah ke port **3307**
-> supaya keduanya bisa hidup berdampingan.
+> **Catatan penting:** Secara bawaan, MySQL Laragon berjalan di port **3306**.
+> Apabila di komputer Anda sudah ada service Windows **MySQL80** lain yang memakai
+> port **3306**, pindahkan MySQL Laragon ke port **3307** agar keduanya bisa
+> berjalan berdampingan tanpa konflik.
 
 **Cek port yang dipakai:**
 ```powershell
@@ -230,7 +238,7 @@ netstat -ano | findstr :3306
 Get-Service | Where-Object { $_.Name -match 'mysql' }
 ```
 
-**Konfigurasi yang dipakai project ini** (sudah diterapkan):
+**Contoh penyesuaian port bila 3306 bentrok ke 3307:**
 
 `C:\laragon\bin\mysql\mysql-8.0.30-winx64\my.ini`
 ```ini
@@ -243,27 +251,25 @@ port=3307
 
 `C:\laragon\etc\apps\phpMyAdmin\config.inc.php`
 ```php
-$cfg['Servers'][1]['host'] = '127.0.0.1';   // bukan 'localhost' — agar port dihormati
-$cfg['Servers'][1]['port'] = 3307;          // Laragon (CITRA)
+$cfg['Servers'][1]['host'] = '127.0.0.1';   // bukan 'localhost' agar port dihormati
+$cfg['Servers'][1]['port'] = 3307;          // Laragon (jika dipindah ke 3307)
 $cfg['Servers'][2]['port'] = 3306;          // MySQL80 service
 ```
 
-Lalu **Start All** di Laragon.
-
-**Jika port 3306 kosong di komputer Anda,** cukup pakai 3306 dan sesuaikan
-`DB_PORT` di kedua file `.env`.
+Lalu **Start All** di Laragon dan pastikan `DB_PORT` di kedua file `.env` sesuai
+dengan port yang aktif (`3306` bawaan atau `3307` kustom).
 
 ---
 
 ### 2. Buat Database
 
 **Via phpMyAdmin** (`http://localhost/phpmyadmin`):
-1. Pilih server *Laragon MySQL (CITRA) :3307*
-2. **New** → nama `citra_db` → collation `utf8mb4_unicode_ci` → **Create**
+1. Login ke server MySQL Laragon (default `:3306`, atau `:3307` jika dipindah)
+2. **New** -> nama `citra_db` -> collation `utf8mb4_unicode_ci` -> **Create**
 
-**Atau via terminal:**
+**Atau via terminal (contoh port bawaan 3306):**
 ```powershell
-& "C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysql.exe" -u root -h 127.0.0.1 -P 3307 --protocol=TCP `
+& "C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysql.exe" -u root -h 127.0.0.1 -P 3306 --protocol=TCP `
   -e "CREATE DATABASE IF NOT EXISTS citra_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
@@ -284,7 +290,7 @@ Pastikan `.env` berisi:
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_PORT=3307
+DB_PORT=3306
 DB_DATABASE=citra_db
 DB_USERNAME=root
 DB_PASSWORD=
@@ -298,9 +304,9 @@ CITRA_AI_WS_URL=http://localhost:5000
 php artisan migrate:fresh --seed
 ```
 
-> **Alternatif — impor langsung dari file .sql:**
-> phpMyAdmin → pilih `citra_db` → tab **Import** → pilih
-> `database/citra_db_full.sql` → **Go**.
+> **Alternatif (impor langsung dari file `.sql`):**
+> phpMyAdmin -> pilih `citra_db` -> tab **Import** -> pilih
+> `database/citra_db_full.sql` -> **Go**.
 > Cara ini sudah termasuk seluruh data demo, jadi tidak perlu `migrate --seed`.
 
 ---
@@ -314,10 +320,10 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`.env` di folder `backend` sudah berisi konfigurasi yang sama dengan Laravel:
+`.env` di folder `backend` memakai konfigurasi database yang sama dengan Laravel:
 ```env
 DB_HOST=127.0.0.1
-DB_PORT=3307
+DB_PORT=3306
 DB_DATABASE=citra_db
 DB_USERNAME=root
 DB_PASSWORD=
@@ -330,20 +336,20 @@ FLASK_PORT=5000
 
 Buka **dua terminal**:
 
-**Terminal 1 — Laravel**
+**Terminal 1 (Laravel):**
 ```powershell
 cd frontend
 php artisan serve
 ```
-→ `http://localhost:8000`
+Buka `http://localhost:8000`
 
-**Terminal 2 — AI backend**
+**Terminal 2 (AI backend):**
 ```powershell
 cd backend
 venv\Scripts\activate
 python app.py
 ```
-→ `http://localhost:5000`
+Layanan aktif di `http://localhost:5000`
 
 Saat startup, Flask memverifikasi koneksi database dan memuat model:
 ```
@@ -355,8 +361,8 @@ Saat startup, Flask memverifikasi koneksi database dan memuat model:
 
 Status server AI terlihat pada pil **"AI aktif / AI nonaktif"** di pojok kanan atas UI.
 
-> **Opsional (Vite/Tailwind):** `cd frontend && npm install && npm run dev`.
-> Tidak wajib — seluruh halaman memakai CSS inline dan berfungsi tanpanya.
+> **Opsional (Vite/Tailwind):** `cd frontend && npm install && npm run build`.
+> Seluruh halaman sudah dilengkapi styling CSS terpadu sehingga tetap bekerja meskipun build dev tidak dijalankan.
 
 ---
 
@@ -411,20 +417,20 @@ python build_dataset.py --annotate-every 10 --max-annotated 140
 
 Setiap frame video diproses MediaPipe Holistic: 33 titik sendi tubuh, 12 sudut
 persendian (siku, lutut, pergelangan), orientasi tubuh, dan landmark tangan.
-Gambar berikut adalah keluaran nyata pipeline — kerangka tulang (skeleton)
+Gambar berikut adalah keluaran nyata pipeline, memperlihatkan kerangka tulang (skeleton)
 tergambar di atas penari beserta label sendi berbahasa Indonesia
 (`bahu.ki`, `siku.ka`, `pinggul.ka`, `lutut.ki`, dst.) dan nilai sudut tiap sendi.
 
 **Pose berdiri (smoke test ekstraksi):**
 
-![Kerangka tulang — pose berdiri](docs/images/kerangka-tulang-smoke.png)
+![Kerangka tulang pose berdiri](docs/images/kerangka-tulang-smoke.png)
 
 **Pose Tari Topeng Klana:**
 
-![Kerangka tulang — pose Klana](docs/images/kerangka-tulang-klana.png)
+![Kerangka tulang pose Klana](docs/images/kerangka-tulang-klana.png)
 
 **Rangkaian gerakan sepanjang tarian** (frame maestro kamera 1 pada t = 0,00 s
-hingga 176,00 s) — memperlihatkan kerangka yang konsisten terdeteksi di setiap
+hingga 176,00 s) menunjukkan kerangka yang konsisten terdeteksi di setiap
 fase gerakan:
 
 ![Montase kerangka tulang sepanjang tarian](docs/images/kerangka-tulang-montase.png)
@@ -455,8 +461,8 @@ Model tersimpan di `backend/models/` dan otomatis dimuat saat Flask start.
 
 > **Catatan jujur soal classifier:** selisih akurasi latih dan validasi
 > menunjukkan *overfitting*. Ini wajar karena label gerakan **belum dianotasi
-> manual** — label dihasilkan otomatis lewat K-Means atas ciri kinematik tiap
-> segmen. Akurasi validasi 66,8% tetap jauh di atas tebak acak 12,5%, jadi model
+> manual** (label dihasilkan otomatis lewat K-Means atas ciri kinematik tiap
+> segmen). Akurasi validasi 66,8% tetap jauh di atas tebak acak 12,5%, jadi model
 > memang menangkap pola gerakan nyata. Untuk hasil yang lebih kuat, langkah
 > berikutnya adalah menganotasi nama gerakan secara manual (ubah
 > `backend/models/label_map.json`) dan menambah variasi video.
@@ -474,14 +480,14 @@ Setelah `php artisan migrate:fresh --seed` atau impor `citra_db_full.sql`:
 | Email | Password | Peran |
 |---|---|---|
 | `admin@citra.test` | `admin12345` | Admin (bisa unggah video maestro) |
-| `siti@citra.test` | `password123` | Master — 58 sesi |
-| `ahmad@citra.test` | `password123` | Mahir — 42 sesi |
-| `dewi@citra.test` | `password123` | Mahir — 35 sesi |
-| `budi@citra.test` | `password123` | Menengah — 21 sesi |
-| `eko@citra.test` | `password123` | Pemula — 9 sesi |
+| `siti@citra.test` | `password123` | Mahir (58 sesi) |
+| `ahmad@citra.test` | `password123` | Mahir (42 sesi) |
+| `dewi@citra.test` | `password123` | Menengah (35 sesi) |
+| `budi@citra.test` | `password123` | Menengah (21 sesi) |
+| `eko@citra.test` | `password123` | Dasar (9 sesi) |
 
 > Akun yang dibuat di Laravel **bisa langsung login lewat API Flask** dan
-> sebaliknya — hash bcrypt diterjemahkan antara format `$2y$` (PHP) dan `$2b$` (Python).
+> sebaliknya karena hash bcrypt diterjemahkan antara format `$2y$` (PHP) dan `$2b$` (Python).
 
 ---
 
@@ -489,7 +495,7 @@ Setelah `php artisan migrate:fresh --seed` atau impor `citra_db_full.sql`:
 
 ### Laravel (`http://localhost:8000`)
 
-Sesi web (`auth` middleware) — dipakai oleh UI.
+Sesi web (`auth` middleware) yang dipakai oleh UI.
 
 | Method | Endpoint | Keterangan |
 |---|---|---|
@@ -519,6 +525,7 @@ JWT Bearer token (kecuali yang ditandai publik).
 | GET/PUT | `/api/user` | Profil |
 | POST | `/api/practice/start` | Mulai sesi penilaian |
 | POST | `/api/practice/end` | Akhiri sesi & simpan hasil |
+| POST | `/api/practice/discard` | Batalkan sesi aktif yang belum disimpan |
 | GET | `/api/practice/history` | Riwayat |
 | GET | `/api/practice/stats` | Statistik + streak |
 | GET | `/api/maestro` | Daftar referensi *(publik)* |
@@ -548,17 +555,17 @@ JWT Bearer token (kecuali yang ditandai publik).
 
 ## TROUBLESHOOTING
 
-### `SQLSTATE[HY000] [2002]` — tidak bisa konek MySQL
-MySQL Laragon belum jalan atau salah port.
+### `SQLSTATE[HY000] [2002]`: tidak bisa konek MySQL
+MySQL Laragon belum jalan atau port pada `.env` berbeda dari port server MySQL aktif.
 ```powershell
-netstat -ano | findstr :3307
+netstat -ano | findstr ":3306 :3307"
 ```
 Pastikan `DB_PORT` di `frontend/.env` **dan** `backend/.env` sama dengan port MySQL Laragon.
 
 ### phpMyAdmin masuk ke database yang salah
-phpMyAdmin dikonfigurasi dengan dua server. Pilih **Laragon MySQL (CITRA) :3307**
-di layar login. Host harus `127.0.0.1`, bukan `localhost` — dengan `localhost`
-klien MySQL di Windows mengabaikan setting port.
+Jika phpMyAdmin dikonfigurasi dengan dua server, pilih server MySQL Laragon (`:3306` bawaan atau `:3307` jika dipindah)
+di layar login. Host harus `127.0.0.1`, bukan `localhost`, karena dengan `localhost`
+klien MySQL di Windows dapat mengabaikan pengaturan port.
 
 ### Halaman `/dataset` mengembalikan 404
 Pastikan **tidak ada** folder `frontend/public/dataset`. Direktori di `public/`
@@ -651,4 +658,4 @@ server {
 
 ## LISENSI
 
-MIT License — CITRA Project
+MIT License (CITRA Project)

@@ -35,7 +35,9 @@
 <div class="container-wide">
 
     <div class="page-header">
-        <h1>🧠 Dataset AI - Titik Sendi Tari Topeng</h1>
+        <h1 style="display:flex;align-items:center;gap:0.55rem;">
+            <x-citra-icon name="database" :size="26" /> Dataset AI: Titik Sendi Tari Topeng
+        </h1>
         <p>
             Setiap video maestro diproses MediaPipe Holistic (model complexity 2) untuk
             mengekstrak 33 titik sendi, 12 sudut persendian, orientasi tubuh, dan
@@ -47,25 +49,25 @@
     {{-- ============ TOTALS ============ --}}
     <div class="grid grid-stats mb-3">
         <div class="stat-card">
-            <div class="stat-icon orange">🎬</div>
+            <div class="stat-icon orange"><x-citra-icon name="video" :size="20" color="#FFFFFF" /></div>
             <div class="stat-value">{{ $totals['videos'] }}</div>
             <div class="stat-label">Video Diproses</div>
             <div class="stat-sub">{{ $totals['minutes'] }} menit rekaman</div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon green">🦴</div>
+            <div class="stat-icon green"><x-citra-icon name="activity" :size="20" color="#FFFFFF" /></div>
             <div class="stat-value">{{ number_format($totals['frames']) }}</div>
             <div class="stat-label">Frame Dianalisis</div>
             <div class="stat-sub">{{ number_format($totals['detected']) }} pose terdeteksi</div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon blue">🎯</div>
+            <div class="stat-icon blue"><x-citra-icon name="target" :size="20" color="#FFFFFF" /></div>
             <div class="stat-value">{{ $totals['detection_rate'] }}%</div>
             <div class="stat-label">Tingkat Deteksi</div>
             <div class="stat-sub">Akurasi pipeline MediaPipe</div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon purple">📐</div>
+            <div class="stat-icon purple"><x-citra-icon name="angle" :size="20" color="#FFFFFF" /></div>
             <div class="stat-value">{{ number_format($totals['segments']) }}</div>
             <div class="stat-label">Segmen Gerakan</div>
             <div class="stat-sub">Hasil segmentasi otomatis</div>
@@ -77,8 +79,9 @@
         <a href="{{ route('dataset') }}" class="filter-tab {{ !$karakter ? 'active' : '' }}">Semua</a>
         @foreach (config('citra.karakters') as $slug => $meta)
             <a href="{{ route('dataset', ['karakter' => $slug]) }}"
-               class="filter-tab {{ $karakter === $slug ? 'active' : '' }}">
-                {{ $meta['icon'] }} {{ $meta['name'] }}
+               class="filter-tab {{ $karakter === $slug ? 'active' : '' }}"
+               style="display:inline-flex;align-items:center;gap:0.4rem;">
+                <x-karakter-mask :slug="$slug" :size="20" :alt="$meta['name']" /> {{ $meta['name'] }}
             </a>
         @endforeach
     </div>
@@ -111,7 +114,7 @@
                         </div>
                     @else
                         <div class="empty-state" style="background:rgba(255,255,255,0.02);border-radius:var(--radius-sm);">
-                            <div class="icon">🎬</div>
+                            <div class="icon" style="display:flex;justify-content:center;"><x-citra-icon name="video" :size="36" color="#6B6B6B" /></div>
                             <p class="fs-sm">Video web belum tersedia untuk dataset ini.</p>
                         </div>
                     @endif
@@ -124,7 +127,7 @@
                     </div>
                     <div class="row-between fs-sm" style="padding:0.45rem 0;border-bottom:1px solid var(--border);">
                         <span class="muted">Resolusi Sumber</span>
-                        <span class="fw-600">{{ $dataset->resolution ?? '—' }}</span>
+                        <span class="fw-600">{{ $dataset->resolution ?? '-' }}</span>
                     </div>
                     <div class="row-between fs-sm" style="padding:0.45rem 0;border-bottom:1px solid var(--border);">
                         <span class="muted">Sampling</span>
@@ -164,7 +167,7 @@
                         @foreach ($segs as $seg)
                             <div class="segment-block {{ $seg['intensity'] ?? 'sedang' }}"
                                  style="width: {{ max(0.4, 100 * ($seg['duration'] ?? 0) / $span) }}%;"
-                                 title="{{ $seg['label'] ?? '' }} — {{ $seg['start_time'] ?? 0 }}s s/d {{ $seg['end_time'] ?? 0 }}s ({{ $seg['intensity'] ?? '' }})"></div>
+                                 title="{{ $seg['label'] ?? '' }}: {{ $seg['start_time'] ?? 0 }}s s/d {{ $seg['end_time'] ?? 0 }}s ({{ $seg['intensity'] ?? '' }})"></div>
                         @endforeach
                     </div>
                     <div class="row-between fs-xs muted mt-1">
@@ -199,7 +202,7 @@
     @empty
         <div class="panel">
             <div class="empty-state">
-                <div class="icon">🧠</div>
+                <div class="icon" style="display:flex;justify-content:center;"><x-citra-icon name="database" :size="38" color="#6B6B6B" /></div>
                 <h4>Dataset belum tersedia</h4>
                 <p>
                     Jalankan pipeline ekstraksi di folder <code>backend</code>:<br>
@@ -214,7 +217,7 @@
     {{-- ============ TECHNICAL NOTE ============ --}}
     <div class="panel">
         <div class="panel-header">
-            <h3 class="section-title">⚙️ Spesifikasi Teknis Pipeline</h3>
+            <h3 class="section-title"><x-citra-icon name="sliders" :size="18" /> Spesifikasi Teknis Pipeline</h3>
         </div>
         <div class="grid grid-2">
             <div>

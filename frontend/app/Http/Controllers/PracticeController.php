@@ -169,6 +169,7 @@ class PracticeController extends Controller
             'timeline'        => 'nullable|array',
             'score_series'    => 'nullable|array',
             'joint_scores'    => 'nullable|array',
+            'ai_session_id'   => 'nullable|string|max:120',
         ]);
 
         $user = Auth::user();
@@ -188,6 +189,7 @@ class PracticeController extends Controller
         if ($validated['duration'] < $minSeconds) {
             // Too short to be a real attempt - discard rather than pollute the
             // stats and leaderboard with 2-second "sessions".
+            $this->discardAiSession($validated['ai_session_id'] ?? null, $user);
             $session->delete();
 
             return response()->json([
@@ -235,6 +237,8 @@ class PracticeController extends Controller
             $unlocked = $this->achievements->evaluate($user);
         });
 
+        $this->discardAiSession($validated['ai_session_id'] ?? null, $user);
+
         return response()->json([
             'success'      => true,
             'session'      => [
@@ -262,14 +266,29 @@ class PracticeController extends Controller
     /** Discard an abandoned "active" session (browser closed, camera denied). */
     public function abort(Request $request)
     {
-        $validated = $request->validate(['session_id' => 'required|integer']);
+        $validated = $request->validate([
+            'session_id'    => 'required|integer',
+            'ai_session_id' => 'nullable|string|max:120',
+        ]);
 
         PracticeSession::forUser(Auth::id())
             ->where('id', $validated['session_id'])
             ->where('status', 'active')
             ->delete();
 
+        $this->discardAiSession($validated['ai_session_id'] ?? null, Auth::user());
+
         return response()->json(['success' => true]);
+    }
+
+    private function discardAiSession(?string $aiSessionId, $user): void
+    {
+        if (empty($aiSessionId) || !$user) {
+            return;
+        }
+        $this->ai->post('/api/practice/discard', [
+            'session_id' => $aiSessionId,
+        ], $this->ai->issueToken($user));
     }
 
     /* ------------------------------------------------------------------ */

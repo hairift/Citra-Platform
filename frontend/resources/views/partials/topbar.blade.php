@@ -125,7 +125,7 @@
 
         <div class="notif-wrap">
             <button class="notif-btn" id="notifBtn" aria-label="Notifikasi" aria-expanded="false">
-                🔔
+                <x-citra-icon name="bell" :size="18" />
                 <span class="notif-count hidden" id="notifCount">0</span>
             </button>
 
@@ -188,7 +188,8 @@
 
         if (!items.length) {
             list.innerHTML = '<div class="empty-state" style="padding:1.75rem 1rem;">'
-                + '<div class="icon">🔕</div><p class="fs-sm">Belum ada notifikasi.</p></div>';
+                + '<div class="icon" style="display:flex;justify-content:center;">' + window.citraIconSvg('bell', 30, '#6B6B6B') + '</div>'
+                + '<p class="fs-sm">Belum ada notifikasi.</p></div>';
             return;
         }
 
@@ -196,7 +197,7 @@
             const tag = n.link ? 'a' : 'div';
             const href = n.link ? ` href="${escapeHtml(n.link)}"` : '';
             return `<${tag}${href} class="notif-item ${n.read ? '' : 'unread'}">
-                <span class="icon">${escapeHtml(n.icon || '🔔')}</span>
+                <span class="icon" style="display:inline-flex;align-items:center;margin-top:2px;">${window.citraIconSvg(n.icon || 'bell', 18)}</span>
                 <div style="min-width:0">
                     <h5>${escapeHtml(n.title)}</h5>
                     ${n.message ? `<p>${escapeHtml(n.message)}</p>` : ''}
@@ -214,7 +215,13 @@
     });
 
     document.addEventListener('click', (e) => {
-        if (panel && !panel.contains(e.target) && e.target !== btn) {
+        if (panel && !panel.contains(e.target) && !btn?.contains(e.target)) {
+            panel.classList.remove('open');
+            btn?.setAttribute('aria-expanded', 'false');
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel?.classList.contains('open')) {
             panel.classList.remove('open');
             btn?.setAttribute('aria-expanded', 'false');
         }

@@ -34,7 +34,7 @@
     .podium-item.first .podium-avatar { width: 88px; height: 88px; font-size: 2.2rem; }
 
     .lb-row { grid-template-columns: 58px minmax(0, 1fr) 110px 100px; }
-    .lb-row.me { background: rgba(232, 90, 32, 0.09); border-left: 3px solid var(--primary-orange); }
+    .lb-row.me { background: rgba(232, 90, 32, 0.08); box-shadow: inset 0 0 0 1px rgba(232, 90, 32, 0.35); }
 
     @media (max-width: 768px) {
         .podium { grid-template-columns: 1fr; }
@@ -49,7 +49,9 @@
 <div class="container-narrow">
 
     <div class="page-header text-center">
-        <h1>🏆 Leaderboard</h1>
+        <h1 style="display:inline-flex;align-items:center;justify-content:center;gap:0.55rem;">
+            <x-citra-icon name="trophy" :size="26" /> Leaderboard
+        </h1>
         <p>Bandingkan capaian Anda dengan penari lain di platform CITRA.</p>
     </div>
 
@@ -57,8 +59,14 @@
     <div class="filter-tabs mb-2" style="justify-content:center;">
         @foreach ($karakters as $slug => $meta)
             <a href="{{ route('leaderboard', ['karakter' => $slug, 'period' => $selectedPeriod]) }}"
-               class="filter-tab {{ $selectedKarakter === $slug ? 'active' : '' }}">
-                <span>{{ $meta['icon'] }}</span> {{ $meta['name'] }}
+               class="filter-tab {{ $selectedKarakter === $slug ? 'active' : '' }}"
+               style="display:inline-flex;align-items:center;gap:0.4rem;">
+                @if ($slug === 'all')
+                    <x-citra-icon name="trophy" :size="16" :color="$selectedKarakter === 'all' ? '#FFFFFF' : '#FBBF24'" />
+                @else
+                    <x-karakter-mask :slug="$slug" :size="20" :alt="$meta['name']" />
+                @endif
+                {{ $meta['name'] }}
             </a>
         @endforeach
     </div>
@@ -99,7 +107,7 @@
                 @else
                     <div class="muted fs-sm" style="max-width:220px;">
                         Belum ada skor untuk kategori ini.
-                        <a href="{{ route('practice') }}" class="text-orange">Mulai latihan →</a>
+                        <a href="{{ route('practice') }}" class="text-orange">Mulai latihan</a>
                     </div>
                 @endif
             </div>
@@ -109,10 +117,12 @@
     @if ($rows->isEmpty())
         <div class="panel">
             <div class="empty-state">
-                <div class="icon">🏆</div>
+                <div class="icon" style="display:flex;justify-content:center;"><x-citra-icon name="trophy" :size="36" color="#6B6B6B" /></div>
                 <h4>Papan peringkat masih kosong</h4>
                 <p>Belum ada sesi latihan yang tercatat untuk kategori ini. Jadilah yang pertama!</p>
-                <a href="{{ route('practice') }}" class="btn btn-primary">🎭 Mulai Latihan</a>
+                <a href="{{ route('practice') }}" class="btn btn-primary">
+                    <x-citra-icon name="play" :size="15" color="#FFFFFF" /> Mulai Latihan
+                </a>
             </div>
         </div>
     @else

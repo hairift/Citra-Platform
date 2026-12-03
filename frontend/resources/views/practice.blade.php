@@ -122,15 +122,17 @@
     .feedback-list { display: flex; flex-direction: column; gap: 0.45rem; max-height: 210px; overflow-y: auto; }
     .feedback-item {
         padding: 0.6rem 0.75rem; background: rgba(255,255,255,0.03);
-        border-radius: 8px; font-size: 0.8rem; line-height: 1.5;
-        border-left: 3px solid var(--primary-orange);
-        animation: slideIn 0.3s ease;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 9px; font-size: 0.8rem; line-height: 1.5;
+        display: flex; align-items: flex-start; gap: 0.5rem;
+        animation: slideIn 0.25s ease;
     }
-    @keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-    .feedback-item.success { border-left-color: var(--success-green); background: rgba(34,197,94,0.08); }
-    .feedback-item.warning { border-left-color: var(--warning-yellow); background: rgba(234,179,8,0.08); }
-    .feedback-item.error   { border-left-color: var(--error-red); background: rgba(239,68,68,0.08); }
-    .feedback-item.info    { border-left-color: var(--info-blue); background: rgba(59,130,246,0.06); }
+    .feedback-item-ico { margin-top: 2px; flex-shrink: 0; display: inline-flex; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .feedback-item.success { border-color: rgba(34,197,94,0.32); background: rgba(34,197,94,0.09); }
+    .feedback-item.warning { border-color: rgba(234,179,8,0.32); background: rgba(234,179,8,0.09); }
+    .feedback-item.error   { border-color: rgba(239,68,68,0.34); background: rgba(239,68,68,0.09); }
+    .feedback-item.info    { border-color: rgba(59,130,246,0.28); background: rgba(59,130,246,0.07); }
 
     .karakter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     .karakter-btn {
@@ -143,7 +145,7 @@
     }
     .karakter-btn:hover { background: rgba(255,255,255,0.08); }
     .karakter-btn.active { border-color: var(--primary-orange); background: rgba(232,90,32,0.12); }
-    .karakter-btn .ico { font-size: 1.35rem; margin-bottom: 0.2rem; }
+    .karakter-btn .ico { display: flex; align-items: center; justify-content: center; height: 36px; margin-bottom: 0.25rem; }
 
     .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
     .mini-stat { text-align: center; padding: 0.55rem; background: rgba(255,255,255,0.03); border-radius: 8px; }
@@ -179,9 +181,9 @@
     {{-- ============ HEADER ============ --}}
     <div class="row-between mb-3">
         <div>
-            <h1 style="font-size:1.4rem;font-weight:700;">
-                {{ $karakters[$selectedKarakter]['icon'] }}
-                Latihan {{ $karakters[$selectedKarakter]['name'] }}
+            <h1 style="font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:0.55rem;">
+                <x-karakter-mask :slug="$selectedKarakter" :size="32" :alt="$karakters[$selectedKarakter]['name']" />
+                <span>Latihan {{ $karakters[$selectedKarakter]['name'] }}</span>
             </h1>
             <p class="muted fs-sm">
                 {{ $karakters[$selectedKarakter]['description'] }}
@@ -190,7 +192,10 @@
                 @endif
             </p>
         </div>
-        <button class="btn btn-primary" id="sessionBtn">▶ Mulai Sesi</button>
+        <button class="btn btn-primary" id="sessionBtn" type="button">
+            <span id="sessionBtnIco" style="display:inline-flex;align-items:center;"><x-citra-icon name="play" :size="16" color="#FFFFFF" /></span>
+            <span id="sessionBtnLabel">Mulai Sesi</span>
+        </button>
     </div>
 
     <div class="practice-grid">
@@ -224,6 +229,7 @@
                     <div class="loading-overlay" id="loading">
                         <div class="spinner"></div>
                         <p class="muted fs-sm" id="loadingText">Memuat AI motion capture…</p>
+                        <button type="button" class="btn btn-secondary btn-sm hidden" id="loadingCloseBtn">Tutup</button>
                     </div>
                 </div>
 
@@ -236,22 +242,22 @@
             </div>
 
             <div class="control-bar">
-                <button class="control-btn" id="camBtn" title="Nyalakan/matikan kamera">📷</button>
-                <button class="control-btn" id="compareBtn" title="Mode banding dengan maestro"
-                        @disabled(!$activeReference?->video_url)>👥</button>
-                <button class="control-btn" id="musicBtn" title="Musik gamelan">🎵</button>
-                <button class="control-btn rec" id="recBtn" title="Rekam latihan">⏺</button>
-                <button class="control-btn" id="shotBtn" title="Screenshot pose">📸</button>
-                <button class="control-btn" id="pipBtn" title="Picture-in-Picture">🖼</button>
-                <button class="control-btn" id="fullBtn" title="Layar penuh">⛶</button>
+                <button type="button" class="control-btn" id="camBtn" title="Nyalakan/matikan kamera" aria-label="Nyalakan atau matikan kamera"><x-citra-icon name="camera" :size="19" color="#F8FAFC" /></button>
+                <button type="button" class="control-btn" id="compareBtn" title="Mode banding dengan maestro" aria-label="Mode banding dengan maestro"
+                        @disabled(!$activeReference?->video_url)><x-citra-icon name="compare" :size="19" color="#60A5FA" /></button>
+                <button type="button" class="control-btn" id="musicBtn" title="Musik gamelan" aria-label="Putar atau jeda musik gamelan"><x-citra-icon name="music" :size="19" color="#FBBF24" /></button>
+                <button type="button" class="control-btn rec" id="recBtn" title="Rekam latihan" aria-label="Rekam latihan"><x-citra-icon name="record" :size="19" color="#FFFFFF" /></button>
+                <button type="button" class="control-btn" id="shotBtn" title="Screenshot pose" aria-label="Ambil tangkapan layar pose"><x-citra-icon name="snapshot" :size="19" color="#38BDF8" /></button>
+                <button type="button" class="control-btn" id="pipBtn" title="Picture-in-Picture" aria-label="Mode Picture-in-Picture"><x-citra-icon name="pip" :size="19" color="#A78BFA" /></button>
+                <button type="button" class="control-btn" id="fullBtn" title="Layar penuh" aria-label="Mode layar penuh"><x-citra-icon name="fullscreen" :size="19" color="#F8FAFC" /></button>
             </div>
 
             {{-- Gerakan picker --}}
             <div class="panel">
                 <div class="panel-header" style="margin-bottom:0.75rem;">
-                    <h3 class="section-title">🎯 Fokus Gerakan</h3>
+                    <h3 class="section-title"><x-citra-icon name="target" :size="18" /> Fokus Gerakan</h3>
                     <a href="{{ route('tutorial', ['karakter' => $selectedKarakter]) }}" class="panel-link">
-                        Buka tutorial →
+                        Buka tutorial
                     </a>
                 </div>
                 <div class="filter-tabs">
@@ -262,7 +268,7 @@
                         <a href="{{ route('practice', ['karakter' => $selectedKarakter, 'gerakan' => $g['slug']]) }}"
                            class="filter-tab {{ $selectedGerakan === $g['slug'] ? 'active' : '' }}"
                            title="{{ $g['desc'] }} ({{ $g['hitungan'] }} hitungan)">
-                            @if ($p?->completed) ✓ @endif
+                            @if ($p?->completed) <x-citra-icon name="check" :size="14" /> @endif
                             {{ $g['name'] }}
                         </a>
                     @endforeach
@@ -308,7 +314,7 @@
 
             {{-- Session stats --}}
             <div class="panel">
-                <h3 class="section-title mb-2">📊 Statistik Sesi</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="chart" :size="17" /> Statistik Sesi</h3>
                 <div class="mini-stats">
                     <div class="mini-stat"><div class="v" id="statFrames">0</div><div class="l">Frame Dianalisis</div></div>
                     <div class="mini-stat"><div class="v" id="statCorrect">0</div><div class="l">Pose Benar</div></div>
@@ -319,15 +325,18 @@
 
             {{-- Feedback --}}
             <div class="panel">
-                <h3 class="section-title mb-2">💡 Feedback Real-time</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="activity" :size="17" /> Feedback Real-time</h3>
                 <div class="feedback-list" id="feedbackList">
-                    <div class="feedback-item info">Tekan "Mulai Sesi" untuk memulai penilaian.</div>
+                    <div class="feedback-item info">
+                        <span class="feedback-item-ico"><x-citra-icon name="info" :size="15" /></span>
+                        <span>Tekan "Mulai Sesi" untuk memulai penilaian.</span>
+                    </div>
                 </div>
             </div>
 
             {{-- Recent performance --}}
             <div class="panel">
-                <h3 class="section-title mb-2">📈 7 Sesi Terakhir</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="clock" :size="17" /> 7 Sesi Terakhir</h3>
                 @if (count($recentScores))
                     <div class="sparkline">
                         @foreach ($recentScores as $s)
@@ -345,12 +354,12 @@
 
             {{-- Character switch --}}
             <div class="panel">
-                <h3 class="section-title mb-2">🎭 Ganti Karakter</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="mask" :size="17" /> Ganti Karakter</h3>
                 <div class="karakter-grid">
                     @foreach ($karakters as $slug => $meta)
                         <a href="{{ route('practice', ['karakter' => $slug]) }}"
                            class="karakter-btn {{ $selectedKarakter === $slug ? 'active' : '' }}">
-                            <div class="ico">{{ $meta['icon'] }}</div>
+                            <div class="ico"><x-karakter-mask :slug="$slug" :size="34" :alt="$meta['name']" /></div>
                             {{ $meta['name'] }}
                         </a>
                     @endforeach
@@ -359,7 +368,7 @@
 
             {{-- Display settings --}}
             <div class="panel">
-                <h3 class="section-title mb-2">🎨 Tampilan</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="eye" :size="17" /> Tampilan</h3>
                 <div class="stack">
                     <label class="check-row">
                         <input type="checkbox" id="optSkeleton" @checked($settings['showSkeleton'])>
@@ -383,13 +392,13 @@
                     </label>
                 </div>
                 <a href="{{ route('settings') }}" class="btn btn-ghost btn-sm btn-block mt-2">
-                    ⚙️ Pengaturan lengkap
+                    <x-citra-icon name="sliders" :size="15" /> Pengaturan lengkap
                 </a>
             </div>
 
             {{-- Audio --}}
             <div class="panel">
-                <h3 class="section-title mb-2">🎵 Audio Gamelan</h3>
+                <h3 class="section-title mb-2"><x-citra-icon name="music" :size="17" /> Audio Gamelan</h3>
                 <div class="score-row">
                     <span class="muted">Volume</span>
                     <span id="volVal">{{ $settings['musicVolume'] }}%</span>
@@ -415,10 +424,12 @@
 <audio id="gamelanAudio" preload="none" loop></audio>
 
 {{-- ============ RESULT MODAL ============ --}}
-<div class="result-modal" id="resultModal">
+<div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resHeading">
     <div class="result-card">
-        <div style="font-size:2.5rem;">🎉</div>
-        <h2 style="font-size:1.35rem;font-weight:700;margin:0.5rem 0;">Sesi Selesai!</h2>
+        <div style="width:64px;height:64px;margin:0 auto;border-radius:16px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);display:flex;align-items:center;justify-content:center;">
+            <x-citra-icon name="award" :size="34" color="#FBBF24" />
+        </div>
+        <h2 id="resHeading" style="font-size:1.35rem;font-weight:700;margin:0.75rem 0 0.5rem;">Sesi Selesai!</h2>
         <div class="result-grade" id="resGrade">B</div>
         <div class="muted fs-sm mb-3" id="resTitle"></div>
 
@@ -436,7 +447,7 @@
         <div id="resAchievements" class="mb-3"></div>
 
         <div class="row" style="justify-content:center;">
-            <a href="#" class="btn btn-primary" id="resDetailBtn">Lihat Detail</a>
+            <a href="{{ route('history') }}" class="btn btn-primary" id="resDetailBtn">Lihat Detail</a>
             <button class="btn btn-secondary" id="resCloseBtn">Latihan Lagi</button>
         </div>
     </div>
@@ -551,7 +562,13 @@ function visibilityOf(lm) {
 
 /* Wirasa from bearing - the dancer wears a mask, so head carriage and torso
    openness carry the expression, not the face. Mirrors ExpressionAnalyzer. */
-const WIRASA_PROFILE = @json(config('citra.karakters.'.$selectedKarakter));
+const WIRASA_TARGETS = {
+    panji:      { open: 0.45, lift: 0.35 },
+    samba:      { open: 0.65, lift: 0.48 },
+    rumyang:    { open: 0.52, lift: 0.42 },
+    tumenggung: { open: 0.72, lift: 0.50 },
+    klana:      { open: 0.80, lift: 0.56 },
+};
 
 function scoreWirasa(lm) {
     const ls = lm[L.left_shoulder], rs = lm[L.right_shoulder];
@@ -568,10 +585,9 @@ function scoreWirasa(lm) {
     const torso = Math.abs(midHipY - midShoulderY) || 1e-6;
     const headLift = (midShoulderY - nose.y) / torso;
 
-    // Klana carries the mask high and the chest broad.
-    const targetOpen = 0.75, targetLift = 0.55;
-    const openScore = 100 * Math.exp(-Math.pow((openness - targetOpen) / 0.28, 2));
-    const liftScore = 100 * Math.exp(-Math.pow((headLift - targetLift) / 0.32, 2));
+    const target = WIRASA_TARGETS[CFG.karakter] || WIRASA_TARGETS.klana;
+    const openScore = 100 * Math.exp(-Math.pow((openness - target.open) / 0.28, 2));
+    const liftScore = 100 * Math.exp(-Math.pow((headLift - target.lift) / 0.32, 2));
 
     const tilt = Math.abs(ls.y - rs.y) / (shoulderW || 1e-6);
     const steady = 100 * Math.exp(-Math.pow(tilt / 0.35, 2));
@@ -589,7 +605,8 @@ const dom = {
     camDot: el('camDot'), camText: el('camText'), timer: el('timer'),
     liveScore: el('liveScore'), liveTotal: el('liveTotal'),
     countdown: el('countdown'), countdownNum: el('countdownNum'),
-    sessionBtn: el('sessionBtn'),
+    sessionBtn: el('sessionBtn'), sessionBtnIco: el('sessionBtnIco'), sessionBtnLabel: el('sessionBtnLabel'),
+    loadingCloseBtn: el('loadingCloseBtn'),
     total: el('totalScore'), grade: el('gradeBadge'),
     wiragaVal: el('wiragaVal'), wiramaVal: el('wiramaVal'), wirasaVal: el('wirasaVal'),
     wiragaBar: el('wiragaBar'), wiramaBar: el('wiramaBar'), wirasaBar: el('wirasaBar'),
@@ -630,9 +647,22 @@ function addFeedback(message, type = 'info') {
     if (message === state.lastFeedback) return;
     state.lastFeedback = message;
 
+    const iconName = type === 'success' ? 'check'
+        : type === 'warning' ? 'warning'
+        : type === 'error' ? 'error' : 'info';
+
     const node = document.createElement('div');
     node.className = 'feedback-item ' + type;
-    node.textContent = message;
+
+    const ico = document.createElement('span');
+    ico.className = 'feedback-item-ico';
+    ico.innerHTML = window.citraIconSvg(iconName, 15);
+
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = message;
+
+    node.appendChild(ico);
+    node.appendChild(msgSpan);
     dom.feedback.insertBefore(node, dom.feedback.firstChild);
     while (dom.feedback.children.length > 12) dom.feedback.lastChild.remove();
 
@@ -641,6 +671,16 @@ function addFeedback(message, type = 'info') {
         if (!state.timeline.length || at - state.timeline[state.timeline.length - 1].at >= 3) {
             state.timeline.push({ at: Math.round(at * 10) / 10, type: 'wiraga', message, severity: type });
         }
+    }
+}
+
+function setSessionButton(isActive) {
+    dom.sessionBtnIco.innerHTML = window.citraIconSvg(isActive ? 'stop' : 'play', 16, '#FFFFFF');
+    dom.sessionBtnLabel.textContent = isActive ? 'Akhiri Sesi' : 'Mulai Sesi';
+    if (isActive) {
+        dom.sessionBtn.classList.replace('btn-primary', 'btn-danger');
+    } else {
+        dom.sessionBtn.classList.replace('btn-danger', 'btn-primary');
     }
 }
 
@@ -1040,8 +1080,7 @@ async function startSession() {
     state.timerId = setInterval(tickTimer, 250);
 
     dom.liveScore.classList.add('on');
-    dom.sessionBtn.textContent = '⏹ Akhiri Sesi';
-    dom.sessionBtn.classList.replace('btn-primary', 'btn-danger');
+    setSessionButton(true);
 
     if (state.compare && dom.maestro.src) { dom.maestro.currentTime = 0; dom.maestro.play().catch(() => {}); }
     if (dom.audio.src) dom.audio.play().catch(() => {});
@@ -1090,21 +1129,27 @@ async function endSession() {
     state.active = false;
     clearInterval(state.timerId);
     dom.liveScore.classList.remove('on');
-    dom.sessionBtn.textContent = '▶ Mulai Sesi';
-    dom.sessionBtn.classList.replace('btn-danger', 'btn-primary');
+    setSessionButton(false);
     dom.maestro.pause();
     dom.audio.pause();
 
     const duration = Math.round(elapsed());
+    const aiSessionId = state.aiSessionId;
+    state.aiSessionId = null;
 
-    if (state.aiSessionId && state.socket?.connected) {
-        state.socket.emit('leave_session', { session_id: state.aiSessionId });
+    if (aiSessionId && state.socket?.connected) {
+        state.socket.emit('leave_session', { session_id: aiSessionId });
     }
 
     if (duration < MIN_SECONDS) {
         addFeedback(`Sesi terlalu singkat (minimal ${MIN_SECONDS} detik) - tidak disimpan.`, 'warning');
-        await window.citraPost('{{ route('practice.abort') }}', { session_id: state.sessionId });
+        await window.citraPost('{{ route('practice.abort') }}', {
+            session_id: state.sessionId,
+            ai_session_id: aiSessionId,
+        });
         state.sessionId = null;
+        resetAccumulators();
+        dom.timer.textContent = '00:00';
         return;
     }
 
@@ -1115,6 +1160,7 @@ async function endSession() {
 
     const payload = {
         session_id: state.sessionId,
+        ai_session_id: aiSessionId,
         wiraga_score: Math.round(avg(state.wiraga) * 10) / 10,
         wirama_score: Math.round(avg(state.wirama) * 10) / 10,
         wirasa_score: Math.round(avg(state.wirasa) * 10) / 10,
@@ -1139,6 +1185,8 @@ async function endSession() {
 
     showResult(res.data);
     state.sessionId = null;
+    resetAccumulators();
+    dom.timer.textContent = '00:00';
 }
 
 function buildSummaryFeedback() {
@@ -1187,8 +1235,10 @@ function showResult(data) {
 
     const box = el('resAchievements');
     box.innerHTML = (data.achievements || []).length
-        ? '<div class="alert alert-success" style="margin:0;"><span>🏅</span><div>'
-          + data.achievements.map((a) => `${a.icon} <strong>${a.name}</strong>`).join('<br>')
+        ? '<div class="alert alert-success" style="margin:0;text-align:left;">'
+          + window.citraIconSvg('medal', 22)
+          + '<div style="display:flex;flex-direction:column;gap:0.35rem;">'
+          + data.achievements.map((a) => `<span style="display:inline-flex;align-items:center;gap:0.45rem;">${window.citraIconSvg(a.icon, 18)} <strong>${window.citraEsc(a.name)}</strong></span>`).join('')
           + '</div></div>'
         : '';
 
@@ -1213,7 +1263,7 @@ function initSocket() {
         state.socket.on('connect_error', () => { /* expected when Flask is not running */ });
 
         state.socket.on('pose_result', (data) => {
-            if (data?.error || !data?.feedback) return;
+            if (!state.active || data?.error || !data?.feedback) return;
             // The Python scorer is authoritative when available - it adds the
             // deep-learning terms the browser cannot compute.
             const f = data.feedback;
@@ -1283,7 +1333,7 @@ el('musicBtn').addEventListener('click', function () {
     if (dom.audio.paused) {
         dom.audio.play().then(() => {
             this.classList.add('on');
-            this.textContent = '⏸';
+            this.innerHTML = window.citraIconSvg('pause', 19, '#FFFFFF');
             addFeedback('Musik gamelan diputar', 'success');
         }).catch(() => {
             addFeedback('File gamelan belum tersedia di public/audio/gamelan/{{ $selectedKarakter }}.mp3', 'warning');
@@ -1292,7 +1342,7 @@ el('musicBtn').addEventListener('click', function () {
     } else {
         dom.audio.pause();
         this.classList.remove('on');
-        this.textContent = '🎵';
+        this.innerHTML = window.citraIconSvg('music', 19, '#FBBF24');
     }
 });
 
@@ -1374,13 +1424,22 @@ dom.sessionBtn.addEventListener('click', () => state.active ? endSession() : sta
 
 el('resCloseBtn').addEventListener('click', () => dom.modal.classList.remove('open'));
 dom.modal.addEventListener('click', (e) => { if (e.target === dom.modal) dom.modal.classList.remove('open'); });
+dom.loadingCloseBtn?.addEventListener('click', () => dom.loading.classList.add('hidden'));
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        dom.modal.classList.remove('open');
+        if (!dom.loadingCloseBtn?.classList.contains('hidden')) {
+            dom.loading.classList.add('hidden');
+        }
+    }
+});
 
 // Don't leave an "active" session row behind if the tab is closed mid-session.
 window.addEventListener('beforeunload', (e) => {
     if (state.active) {
         navigator.sendBeacon?.(
             '{{ route('practice.abort') }}',
-            new Blob([JSON.stringify({ session_id: state.sessionId, _token: window.CITRA.csrf })],
+            new Blob([JSON.stringify({ session_id: state.sessionId, ai_session_id: state.aiSessionId, _token: window.CITRA.csrf })],
                      { type: 'application/json' })
         );
         e.preventDefault();
@@ -1412,11 +1471,11 @@ async function loadKeyframes() {
         addFeedback('Sistem siap. Tekan "Mulai Sesi" untuk memulai penilaian.', 'success');
     } catch (e) {
         dom.loadingText.innerHTML =
-            `<strong>${e.message}</strong><br>
-             <span class="fs-xs">Anda tetap bisa menutup pesan ini dan mencoba
-             menyalakan kamera lewat tombol 📷.</span>`;
+            `<strong>${window.citraEsc(e.message)}</strong><br>
+             <span class="fs-xs">Anda tetap bisa menutup pesan ini dan menyalakan kamera lewat tombol kamera di bawah.</span>`;
         dom.loading.querySelector('.spinner').style.borderTopColor = 'var(--error-red)';
-        setTimeout(() => dom.loading.classList.add('hidden'), 4500);
+        dom.loadingCloseBtn?.classList.remove('hidden');
+        setTimeout(() => dom.loading.classList.add('hidden'), 6000);
         addFeedback(e.message, 'error');
     }
 })();

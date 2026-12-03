@@ -28,7 +28,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         background-color: var(--bg-dark);
         color: var(--text-white);
         min-height: 100vh;
@@ -36,6 +36,8 @@
     }
 
     a { color: inherit; }
+    button, [role="button"], select, summary { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track { background: var(--bg-dark); }

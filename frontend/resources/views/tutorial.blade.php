@@ -17,7 +17,7 @@
     }
     .karakter-tab:hover { background: var(--bg-card-hover); transform: translateY(-3px); }
     .karakter-tab.active { border-color: var(--primary-orange); background: rgba(232,90,32,0.1); }
-    .karakter-tab .ico { font-size: 2.1rem; margin-bottom: 0.35rem; }
+    .karakter-tab .ico { display: flex; align-items: center; justify-content: center; height: 44px; margin-bottom: 0.4rem; }
     .karakter-tab .nm { font-weight: 600; font-size: 0.92rem; }
     .karakter-tab .lv { font-size: 0.7rem; color: var(--text-gray); }
 
@@ -85,7 +85,9 @@
 <div class="container-wide">
 
     <div class="page-header text-center">
-        <h1>📚 Tutorial Tari Topeng Cirebon</h1>
+        <h1 style="display:inline-flex;align-items:center;justify-content:center;gap:0.55rem;">
+            <x-citra-icon name="book" :size="26" /> Tutorial Tari Topeng Cirebon
+        </h1>
         <p>Pelajari gerakan dasar hingga mahir dari lima karakter topeng.</p>
     </div>
 
@@ -94,7 +96,7 @@
         @foreach ($karakters as $slug => $meta)
             <a href="{{ route('tutorial', ['karakter' => $slug]) }}"
                class="karakter-tab {{ $selectedKarakter === $slug ? 'active' : '' }}">
-                <span class="ico">{{ $meta['icon'] }}</span>
+                <span class="ico"><x-karakter-mask :slug="$slug" :size="40" :alt="$meta['name']" /></span>
                 <span class="nm">{{ $meta['name'] }}</span>
                 <span class="lv">{{ count($meta['gerakan']) }} gerakan</span>
             </a>
@@ -107,8 +109,8 @@
     <div class="panel mb-3" style="background: linear-gradient(135deg, {{ $karakter['color'] }}18, transparent);">
         <div class="row-between">
             <div style="max-width: 620px;">
-                <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:0.4rem;">
-                    {{ $karakter['icon'] }} {{ $karakter['name'] }}
+                <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.55rem;">
+                    <x-karakter-mask :slug="$selectedKarakter" :size="30" :alt="$karakter['name']" /> {{ $karakter['name'] }}
                 </h2>
                 <p class="muted fs-sm" style="line-height:1.7;">{{ $karakter['filosofi'] }}</p>
                 <div class="row mt-2">
@@ -132,19 +134,25 @@
         {{-- ============ GERAKAN LIST ============ --}}
         <div class="panel" style="height:fit-content; position:sticky; top:5rem;">
             <div class="panel-header">
-                <h3 class="section-title">📝 Daftar Gerakan</h3>
+                <h3 class="section-title"><x-citra-icon name="book" :size="18" /> Daftar Gerakan</h3>
             </div>
             <div class="stack">
                 @foreach ($gerakanList as $g)
                     <a href="{{ route('tutorial.show', ['karakter' => $selectedKarakter, 'gerakan' => $g['slug']]) }}"
                        class="gerakan-item {{ $g['completed'] ? 'done' : '' }}">
-                        <span class="num">{{ $g['completed'] ? '✓' : $g['index'] }}</span>
+                        <span class="num">
+                            @if ($g['completed'])
+                                <x-citra-icon name="check" :size="14" color="#FFFFFF" />
+                            @else
+                                {{ $g['index'] }}
+                            @endif
+                        </span>
                         <div class="info flex-1" style="min-width:0;">
                             <h4 class="truncate">{{ $g['name'] }}</h4>
                             <p>{{ $g['desc'] }} · {{ $g['hitungan'] }} hitungan</p>
                         </div>
                         @if ($g['has_video'])
-                            <span title="Video tersedia">🎬</span>
+                            <span title="Video tersedia" style="display:inline-flex;"><x-citra-icon name="video" :size="16" color="#F97316" /></span>
                         @endif
                     </a>
                 @endforeach
@@ -163,9 +171,9 @@
             @if ($fullPerformances->count())
                 <div class="panel">
                     <div class="panel-header">
-                        <h3 class="section-title">🎬 Rekaman Maestro</h3>
+                        <h3 class="section-title"><x-citra-icon name="video" :size="18" /> Rekaman Maestro</h3>
                         <a href="{{ route('dataset', ['karakter' => $selectedKarakter]) }}" class="panel-link">
-                            Lihat dataset AI →
+                            Lihat dataset AI
                         </a>
                     </div>
 
@@ -180,7 +188,7 @@
                             @else
                                 <div class="video-frame">
                                     <div class="video-placeholder">
-                                        <span class="ico">🎬</span>
+                                        <span class="ico"><x-citra-icon name="video" :size="40" color="#6B6B6B" /></span>
                                         <p class="muted fs-sm">Video belum tersedia untuk referensi ini.</p>
                                     </div>
                                 </div>
@@ -224,7 +232,7 @@
             {{-- Gerakan cards --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">🎯 Gerakan {{ $karakter['name'] }}</h3>
+                    <h3 class="section-title"><x-citra-icon name="target" :size="18" /> Gerakan {{ $karakter['name'] }}</h3>
                 </div>
 
                 <div class="grid grid-2">
@@ -234,7 +242,7 @@
                             <div class="row-between mb-1">
                                 <span class="fw-600">{{ $g['index'] }}. {{ $g['name'] }}</span>
                                 @if ($g['completed'])
-                                    <span class="badge badge-success">✓ Dikuasai</span>
+                                    <span class="badge badge-success"><x-citra-icon name="check" :size="12" /> Dikuasai</span>
                                 @elseif ($g['attempts'] > 0)
                                     <span class="badge badge-warning">{{ $g['attempts'] }}× dicoba</span>
                                 @else
@@ -260,7 +268,7 @@
 
             <div class="text-center">
                 <a href="{{ route('practice', ['karakter' => $selectedKarakter]) }}" class="btn btn-primary">
-                    🎭 Mulai Latihan {{ $karakter['name'] }}
+                    <x-citra-icon name="play" :size="16" color="#FFFFFF" /> Mulai Latihan {{ $karakter['name'] }}
                 </a>
             </div>
         </div>

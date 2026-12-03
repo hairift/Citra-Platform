@@ -19,7 +19,9 @@
 <div class="container-wide">
 
     <div class="page-header">
-        <h1>📋 Riwayat Latihan</h1>
+        <h1 style="display:flex;align-items:center;gap:0.55rem;">
+            <x-citra-icon name="history" :size="26" /> Riwayat Latihan
+        </h1>
         <p>Tinjau perkembangan setiap sesi dan pelajari catatan dari AI.</p>
     </div>
 
@@ -32,7 +34,7 @@
                     <option value="">Semua Karakter</option>
                     @foreach ($karakters as $slug => $meta)
                         <option value="{{ $slug }}" @selected($selectedKarakter === $slug)>
-                            {{ $meta['icon'] }} {{ $meta['name'] }}
+                            {{ $meta['name'] }}
                         </option>
                     @endforeach
                 </select>
@@ -60,7 +62,9 @@
 
             @if ($selectedKarakter || $selectedPeriod || $sort !== 'newest')
                 <div style="align-self:flex-end;">
-                    <a href="{{ route('history') }}" class="btn btn-ghost">✕ Reset</a>
+                    <a href="{{ route('history') }}" class="btn btn-ghost">
+                        <x-citra-icon name="close" :size="14" color="currentColor" /> Reset
+                    </a>
                 </div>
             @endif
         </div>
@@ -105,7 +109,9 @@
             @foreach ($sessions as $session)
                 <div class="data-row history-row">
                     <div class="session-cell">
-                        <div class="list-icon">{{ $session->karakter_icon }}</div>
+                        <div class="list-icon" style="display:flex;align-items:center;justify-content:center;">
+                            <x-karakter-mask :slug="$session->karakter" :size="30" :alt="$session->karakter_name" />
+                        </div>
                         <div style="min-width:0;">
                             <div class="list-title truncate">{{ $session->title }}</div>
                             <div class="list-meta">
@@ -142,7 +148,7 @@
     @else
         <div class="panel">
             <div class="empty-state">
-                <div class="icon">📭</div>
+                <div class="icon" style="display:flex;justify-content:center;"><x-citra-icon name="history" :size="38" color="#6B6B6B" /></div>
                 <h4>
                     @if ($selectedKarakter || $selectedPeriod)
                         Tidak ada sesi yang cocok dengan filter
@@ -161,7 +167,9 @@
                 @if ($selectedKarakter || $selectedPeriod)
                     <a href="{{ route('history') }}" class="btn btn-secondary">Hapus Filter</a>
                 @else
-                    <a href="{{ route('practice') }}" class="btn btn-primary">🎭 Mulai Latihan</a>
+                    <a href="{{ route('practice') }}" class="btn btn-primary">
+                        <x-citra-icon name="play" :size="15" color="#FFFFFF" /> Mulai Latihan
+                    </a>
                 @endif
             </div>
         </div>

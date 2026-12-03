@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $gerakan['name'])
-@section('subtitle', $karakter['name'].' — gerakan '.$position.' dari '.$total)
+@section('subtitle', $karakter['name'].' · gerakan '.$position.' dari '.$total)
 
 @push('styles')
 <style>
@@ -24,8 +24,8 @@
     .instruction-block ul { margin-left: 1.15rem; }
     .instruction-block li { font-size: 0.88rem; line-height: 1.8; color: var(--text-gray); margin-bottom: 0.25rem; }
 
-    .tip-card { background: rgba(255,255,255,0.03); border-radius: 12px; padding: 0.95rem; border-left: 3px solid var(--primary-orange); }
-    .tip-card h5 { font-size: 0.85rem; margin-bottom: 0.3rem; font-weight: 600; }
+    .tip-card { background: rgba(255,255,255,0.03); border-radius: 12px; padding: 0.95rem; border: 1px solid var(--border); }
+    .tip-card h5 { font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem; }
     .tip-card p { font-size: 0.78rem; color: var(--text-gray); line-height: 1.55; }
 
     .frame-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.7rem; }
@@ -53,15 +53,15 @@
     <div class="panel mb-3">
         <div class="row-between">
             <div>
-                <h1 style="font-size:1.5rem;font-weight:700;">
-                    {{ $karakter['icon'] }} {{ $gerakan['name'] }}
+                <h1 style="font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:0.55rem;">
+                    <x-karakter-mask :slug="$karakterSlug" :size="32" :alt="$karakter['name']" /> {{ $gerakan['name'] }}
                 </h1>
                 <div class="row mt-1">
                     <span class="badge badge-soft">Gerakan {{ $position }}/{{ $total }}</span>
                     <span class="badge badge-soft">{{ $gerakan['hitungan'] }} hitungan</span>
                     <span class="badge badge-soft">{{ ucfirst($gerakan['difficulty']) }}</span>
                     @if ($progress?->completed)
-                        <span class="badge badge-success">✓ Dikuasai</span>
+                        <span class="badge badge-success"><x-citra-icon name="check" :size="12" /> Dikuasai</span>
                     @elseif ($progress && $progress->attempts > 0)
                         <span class="badge badge-warning">
                             {{ $progress->attempts }}× dicoba · terbaik {{ round($progress->best_score) }}
@@ -70,7 +70,7 @@
                 </div>
             </div>
             <a href="{{ route('practice', ['karakter' => $karakterSlug, 'gerakan' => $gerakan['slug']]) }}"
-               class="btn btn-primary">🎭 Latih Gerakan Ini</a>
+               class="btn btn-primary"><x-citra-icon name="play" :size="15" color="#FFFFFF" /> Latih Gerakan Ini</a>
         </div>
     </div>
 
@@ -82,7 +82,7 @@
             {{-- Video --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">🎬 Video Tutorial</h3>
+                    <h3 class="section-title"><x-citra-icon name="video" :size="18" /> Video Tutorial</h3>
                     @if ($reference?->video_url)
                         <span class="badge badge-soft">{{ $reference->duration_for_humans }}</span>
                     @endif
@@ -103,7 +103,7 @@
                 @else
                     <div class="video-frame">
                         <div class="video-placeholder">
-                            <span class="ico">🎬</span>
+                            <span class="ico"><x-citra-icon name="video" :size="42" color="#6B6B6B" /></span>
                             <h4 class="fw-600">Video belum tersedia</h4>
                             <p class="muted fs-sm" style="max-width:380px;">
                                 Rekaman maestro untuk gerakan ini belum diunggah.
@@ -118,7 +118,7 @@
             {{-- Instructions --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">📖 Panduan Gerakan</h3>
+                    <h3 class="section-title"><x-citra-icon name="book" :size="18" /> Panduan Gerakan</h3>
                 </div>
 
                 @forelse ($reference?->instructions ?? [] as $block)
@@ -146,7 +146,7 @@
             @if ($reference && count($reference->frame_urls))
                 <div class="panel">
                     <div class="panel-header">
-                        <h3 class="section-title">🦴 Referensi Titik Sendi</h3>
+                        <h3 class="section-title"><x-citra-icon name="activity" :size="18" /> Referensi Titik Sendi</h3>
                         <span class="badge badge-soft">{{ count($reference->frame_urls) }} frame</span>
                     </div>
                     <p class="muted fs-sm mb-2">
@@ -170,21 +170,21 @@
             {{-- Tips --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">💡 Tips & Catatan</h3>
+                    <h3 class="section-title"><x-citra-icon name="info" :size="18" /> Tips & Catatan</h3>
                 </div>
                 <div class="stack">
                     @forelse ($reference?->tips ?? [] as $tip)
                         <div class="tip-card">
-                            <h5>{{ $tip['icon'] ?? '💡' }} {{ $tip['title'] ?? '' }}</h5>
+                            <h5><x-citra-icon :name="$tip['icon'] ?? 'info'" :size="16" /> {{ $tip['title'] ?? '' }}</h5>
                             <p>{{ $tip['text'] ?? '' }}</p>
                         </div>
                     @empty
                         <div class="tip-card">
-                            <h5>⏱️ Durasi</h5>
+                            <h5><x-citra-icon name="clock" :size="16" /> Durasi</h5>
                             <p>{{ $gerakan['hitungan'] }} hitungan gamelan</p>
                         </div>
                         <div class="tip-card">
-                            <h5>🎵 Tempo</h5>
+                            <h5><x-citra-icon name="music" :size="16" /> Tempo</h5>
                             <p>{{ $karakter['tempo'][0] }}–{{ $karakter['tempo'][1] }} BPM</p>
                         </div>
                     @endforelse
@@ -194,7 +194,10 @@
             {{-- Character --}}
             <div class="panel">
                 <div class="panel-header">
-                    <h3 class="section-title">{{ $karakter['icon'] }} Karakter {{ $karakter['name'] }}</h3>
+                    <h3 class="section-title">
+                        <x-karakter-mask :slug="$karakterSlug" :size="24" :alt="$karakter['name']" />
+                        Karakter {{ $karakter['name'] }}
+                    </h3>
                 </div>
                 <p class="muted fs-sm" style="line-height:1.7;">{{ $karakter['filosofi'] }}</p>
                 <div class="row mt-2">
@@ -208,7 +211,7 @@
             @if ($progress)
                 <div class="panel">
                     <div class="panel-header">
-                        <h3 class="section-title">📊 Progres Anda</h3>
+                        <h3 class="section-title"><x-citra-icon name="chart" :size="18" /> Progres Anda</h3>
                     </div>
                     <div class="row-between fs-sm mb-1">
                         <span class="muted">Skor terbaik</span>
@@ -223,7 +226,7 @@
                     </div>
                     @if ($progress->completed)
                         <div class="alert alert-success mt-2" style="margin-bottom:0;">
-                            <span>🎉</span>
+                            <span style="display:inline-flex;"><x-citra-icon name="award" :size="18" /></span>
                             <div>Gerakan ini sudah Anda kuasai (skor ≥ 75).</div>
                         </div>
                     @endif
@@ -235,11 +238,15 @@
                 <div class="stack">
                     @if ($previous)
                         <a href="{{ route('tutorial.show', ['karakter' => $karakterSlug, 'gerakan' => $previous['slug']]) }}"
-                           class="btn btn-secondary btn-block">← {{ $previous['name'] }}</a>
+                           class="btn btn-secondary btn-block">
+                            <x-citra-icon name="chevron_l" :size="15" color="#FFFFFF" /> {{ $previous['name'] }}
+                        </a>
                     @endif
                     @if ($next)
                         <a href="{{ route('tutorial.show', ['karakter' => $karakterSlug, 'gerakan' => $next['slug']]) }}"
-                           class="btn btn-secondary btn-block">{{ $next['name'] }} →</a>
+                           class="btn btn-secondary btn-block">
+                            {{ $next['name'] }} <x-citra-icon name="chevron_r" :size="15" color="#FFFFFF" />
+                        </a>
                     @endif
                     <a href="{{ route('tutorial', ['karakter' => $karakterSlug]) }}"
                        class="btn btn-ghost btn-block">Semua Gerakan</a>

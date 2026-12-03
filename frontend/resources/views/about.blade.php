@@ -3,38 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tentang CITRA — platform pelestarian Tari Topeng Cirebon berbasis deep learning dan motion analysis.">
-    <title>Tentang CITRA — Pelestarian Tari Topeng Cirebon</title>
+    <meta name="description" content="Tentang CITRA, platform pelestarian Tari Topeng Cirebon berbasis deep learning dan motion analysis.">
+    <title>Tentang CITRA | Pelestarian Tari Topeng Cirebon</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-citra.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --primary-orange: #E85A20;
             --bg-dark: #0D0D0D;
             --bg-card: #1A1A1A;
-            --border: rgba(255,255,255,0.07);
+            --border: rgba(255,255,255,0.08);
             --text-white: #FFFFFF;
             --text-gray: #A0A0A0;
         }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Poppins', system-ui, sans-serif; background: var(--bg-dark); color: var(--text-white); line-height: 1.7; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg-dark); color: var(--text-white); line-height: 1.7; }
         a { text-decoration: none; color: inherit; }
+        :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 
         .navbar {
             position: sticky; top: 0; z-index: 100;
             display: flex; align-items: center; justify-content: space-between;
-            padding: 1rem 5%;
+            padding: 0.95rem 5%;
             background: rgba(13,13,13,0.9); backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
-        .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.2rem; }
+        .logo { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; font-size: 1.2rem; }
         .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, #E85A20, #FF8C42);
-            border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(232,90,32,0.45);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 3px;
         }
+        .logo-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .nav-links { display: flex; gap: 1.75rem; }
         .nav-links a { color: var(--text-gray); font-size: 0.9rem; }
         .nav-links a:hover, .nav-links a.active { color: var(--primary-orange); }
@@ -58,13 +62,31 @@
             border-radius: 4px; font-size: 0.86em; color: #FFB88C;
         }
 
-        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; margin-bottom: 1.25rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.65rem; margin-bottom: 1.25rem; }
+        .sec-ico {
+            width: 34px; height: 34px; border-radius: 9px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
 
-        .karakter-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .karakter-item { display: flex; gap: 1.1rem; align-items: center; padding: 1.05rem 0; border-bottom: 1px solid var(--border); }
         .karakter-item:last-child { border-bottom: none; }
-        .karakter-item .ico { font-size: 2rem; flex-shrink: 0; line-height: 1.2; }
-        .karakter-item h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .karakter-item .ico {
+            width: 68px; height: 68px; flex-shrink: 0;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 6px;
+        }
+        .karakter-item h4 { font-size: 1rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
         .karakter-item p { font-size: 0.88rem; margin-bottom: 0; }
+        .k-meta { font-size: 0.72rem; font-weight: 600; padding: 0.16rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text-gray); }
+
+        .pilar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
+        .pilar-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+        .pilar-box h3 { margin-top: 0; }
+        @media (max-width: 560px) {
+            .karakter-item { align-items: flex-start; }
+            .karakter-item .ico { width: 54px; height: 54px; }
+        }
 
         .stack-badge {
             display: inline-block; padding: 0.28rem 0.75rem;
@@ -91,7 +113,9 @@
 
 <nav class="navbar">
     <a href="{{ url('/') }}" class="logo">
-        <div class="logo-icon">C</div>
+        <div class="logo-icon">
+            <img src="{{ asset('img/logo-citra.png') }}" alt="Logo Topeng Panji CITRA" width="32" height="32">
+        </div>
         <span>CITRA</span>
     </a>
     <div class="nav-links">
@@ -114,7 +138,7 @@
     </p>
 
     <div class="card">
-        <h2>🎯 Latar Belakang</h2>
+        <h2><span class="sec-ico"><x-citra-icon name="target" :size="18" /></span> Latar Belakang</h2>
         <p>
             Tari Topeng Cirebon adalah warisan budaya takbenda yang pewarisannya
             selama ini bergantung pada kehadiran langsung seorang maestro. Jumlah
@@ -130,16 +154,21 @@
     </div>
 
     <div class="card">
-        <h2>🎭 Panca Wanda — Lima Karakter</h2>
+        <h2><span class="sec-ico"><x-citra-icon name="mask" :size="18" /></span> Panca Wanda: Lima Karakter Topeng</h2>
         <p>
-            Tari Topeng Cirebon menampilkan lima karakter yang melambangkan
-            perjalanan hidup manusia:
+            Tari Topeng Cirebon menampilkan lima karakter utama yang melambangkan
+            tahapan perjalanan hidup manusia:
         </p>
         @foreach ($karakters as $slug => $meta)
             <div class="karakter-item">
-                <span class="ico">{{ $meta['icon'] }}</span>
+                <span class="ico">
+                    <x-karakter-mask :slug="$slug" :size="54" :alt="'Topeng '.$meta['name']" />
+                </span>
                 <div>
-                    <h4 style="color: {{ $meta['color'] }};">{{ $meta['name'] }}</h4>
+                    <h4 style="color: {{ $meta['color'] }};">
+                        <span>{{ $meta['name'] }}</span>
+                        <span class="k-meta">{{ $meta['difficulty'] }} · {{ count($meta['gerakan']) }} gerakan</span>
+                    </h4>
                     <p>{{ $meta['filosofi'] }}</p>
                 </div>
             </div>
@@ -147,36 +176,44 @@
     </div>
 
     <div class="card">
-        <h2>⚖️ Kerangka Penilaian</h2>
+        <h2><span class="sec-ico"><x-citra-icon name="balance" :size="18" /></span> Kerangka Penilaian</h2>
         <p>
             CITRA menilai memakai kerangka yang sama dengan penilai tari tradisional,
             diterjemahkan ke dalam besaran yang terukur:
         </p>
 
-        <h3>Wiraga — Ketepatan Gerak</h3>
-        <ul>
-            <li>12 sudut persendian dibandingkan dengan pose maestro pada waktu yang sama</li>
-            <li>Kemiripan bentuk postur setelah normalisasi posisi, skala, dan kemiringan</li>
-            <li>Kesesuaian urutan gerakan lewat <em>Dynamic Time Warping</em></li>
-        </ul>
+        <div class="pilar-grid">
+            <div class="pilar-box">
+                <h3>Wiraga (Ketepatan Gerak)</h3>
+                <ul>
+                    <li>12 sudut persendian dibandingkan dengan pose maestro pada waktu yang sama</li>
+                    <li>Kemiripan bentuk postur setelah normalisasi posisi, skala, dan kemiringan</li>
+                    <li>Kesesuaian urutan gerakan lewat <em>Dynamic Time Warping</em></li>
+                </ul>
+            </div>
 
-        <h3>Wirama — Keselarasan Irama</h3>
-        <ul>
-            <li>Deteksi ketukan gamelan (gong, kenong) dari sinyal audio</li>
-            <li>Ketepatan aksen gerakan terhadap ketukan, dengan toleransi terukur</li>
-            <li>Kesesuaian tempo dengan rentang khas tiap karakter</li>
-        </ul>
+            <div class="pilar-box">
+                <h3>Wirama (Keselarasan Irama)</h3>
+                <ul>
+                    <li>Deteksi ketukan gamelan (gong, kenong) dari sinyal audio</li>
+                    <li>Ketepatan aksen gerakan terhadap ketukan, dengan toleransi terukur</li>
+                    <li>Kesesuaian tempo dengan rentang khas tiap karakter</li>
+                </ul>
+            </div>
 
-        <h3>Wirasa — Penghayatan</h3>
-        <ul>
-            <li>Sikap kepala dan arah pandang (penting karena topeng menutup wajah)</li>
-            <li>Bukaan badan dan bahu sesuai watak karakter</li>
-            <li>Kestabilan dan kemantapan pembawaan</li>
-        </ul>
+            <div class="pilar-box">
+                <h3>Wirasa (Penghayatan)</h3>
+                <ul>
+                    <li>Sikap kepala dan arah pandang saat topeng menutup wajah</li>
+                    <li>Bukaan badan dan bahu sesuai watak karakter</li>
+                    <li>Kestabilan dan kemantapan pembawaan</li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <div class="card">
-        <h2>🧠 Arsitektur Teknologi</h2>
+        <h2><span class="sec-ico"><x-citra-icon name="layers" :size="18" /></span> Arsitektur Teknologi</h2>
 
         <h3>Ekstraksi Pose</h3>
         <p>
@@ -190,15 +227,15 @@
         <p>
             Pose dinormalisasi terhadap titik tengah pinggul dan panjang torso,
             lalu dirotasi agar tidak terpengaruh kemiringan kamera. Hasilnya
-            vektor 63 dimensi yang bernilai sama untuk postur yang sama, terlepas
+            vektor 63 dimensi yang konsisten untuk postur yang sama, terlepas
             dari tinggi badan penari maupun posisinya di dalam frame.
         </p>
 
         <h3>Model Deep Learning</h3>
         <ul>
-            <li><strong>Bi-LSTM</strong> — mengenali fase gerakan dari jendela sekuens pose</li>
-            <li><strong>LSTM Autoencoder</strong> — dilatih hanya pada gerakan maestro; galat rekonstruksinya menjadi ukuran seberapa mirip gaya maestro</li>
-            <li><strong>1D-CNN</strong> — memperkirakan kecepatan gerak untuk umpan balik tempo</li>
+            <li><strong>Bi-LSTM</strong>: mengenali fase gerakan dari jendela sekuens pose</li>
+            <li><strong>LSTM Autoencoder</strong>: dilatih khusus pada gerakan maestro untuk mengukur kemiripan kualitas gerak</li>
+            <li><strong>1D-CNN</strong>: memperkirakan kecepatan gerak untuk umpan balik tempo</li>
         </ul>
 
         <h3>Tumpukan Teknologi</h3>
@@ -216,11 +253,11 @@
         </div>
     </div>
 
-    <div class="card">
-        <h2>🔒 Privasi</h2>
+    <div class="card" id="privasi">
+        <h2><span class="sec-ico"><x-citra-icon name="lock" :size="18" /></span> Privasi & Ketentuan</h2>
         <p>
             Deteksi pose berjalan langsung di peramban Anda. Yang dikirim ke server
-            hanyalah koordinat titik sendi dan skor — <strong>bukan rekaman video</strong>.
+            hanyalah koordinat titik sendi dan skor, <strong>bukan rekaman video</strong>.
             Rekaman latihan yang Anda buat lewat tombol rekam tersimpan langsung
             ke perangkat Anda sendiri.
         </p>
@@ -228,15 +265,19 @@
 
     <div style="text-align:center; margin-top:2.5rem;">
         @auth
-            <a href="{{ route('practice') }}" class="btn">🎭 Mulai Latihan</a>
+            <a href="{{ route('practice') }}" class="btn">
+                <x-citra-icon name="play" :size="16" color="#FFFFFF" /> Mulai Latihan
+            </a>
         @else
-            <a href="{{ route('register') }}" class="btn">🎭 Mulai Belajar Gratis</a>
+            <a href="{{ route('register') }}" class="btn">
+                <x-citra-icon name="play" :size="16" color="#FFFFFF" /> Mulai Belajar Gratis
+            </a>
         @endauth
     </div>
 </div>
 
 <footer class="footer">
-    © {{ date('Y') }} CITRA — Pelestarian Tari Topeng Cirebon
+    © {{ date('Y') }} CITRA | Pelestarian Tari Topeng Cirebon
 </footer>
 
 </body>

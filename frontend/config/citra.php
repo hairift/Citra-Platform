@@ -93,7 +93,8 @@ return [
 
         'panji' => [
             'name'        => 'Panji',
-            'icon'        => '🎭',
+            'icon'        => 'panji',
+            'mask'        => '/img/masks/panji.png',
             'color'       => '#60A5FA',
             'description' => 'Karakter halus dan lembut, melambangkan kesucian jiwa manusia yang baru lahir.',
             'filosofi'    => 'Panji menggambarkan bayi yang baru lahir - suci, tenang, dan belum tersentuh nafsu duniawi. Gerakannya paling halus di antara kelima topeng.',
@@ -115,7 +116,8 @@ return [
 
         'samba' => [
             'name'        => 'Samba',
-            'icon'        => '👹',
+            'icon'        => 'samba',
+            'mask'        => '/img/masks/samba.png',
             'color'       => '#34D399',
             'description' => 'Karakter jenaka dan lincah, melambangkan masa kanak-kanak yang penuh keceriaan.',
             'filosofi'    => 'Samba (atau Pamindo) menggambarkan anak-anak yang lincah, jenaka, dan penuh rasa ingin tahu. Gerakannya cepat namun tetap terkontrol.',
@@ -134,7 +136,8 @@ return [
 
         'rumyang' => [
             'name'        => 'Rumyang',
-            'icon'        => '🌸',
+            'icon'        => 'rumyang',
+            'mask'        => '/img/masks/rumyang.png',
             'color'       => '#F472B6',
             'description' => 'Karakter anggun dan dewasa, melambangkan masa remaja menuju kedewasaan.',
             'filosofi'    => 'Rumyang berasal dari kata "arum" (harum) dan "yang" (hyang). Melambangkan manusia yang mulai mengenal jati diri, anggun dan mengalir.',
@@ -152,7 +155,8 @@ return [
 
         'tumenggung' => [
             'name'        => 'Tumenggung',
-            'icon'        => '⚔️',
+            'icon'        => 'tumenggung',
+            'mask'        => '/img/masks/tumenggung.png',
             'color'       => '#FBBF24',
             'description' => 'Karakter gagah berwibawa, melambangkan manusia dewasa yang bertanggung jawab.',
             'filosofi'    => 'Tumenggung menggambarkan sosok pemimpin - tegas, berwibawa, dan penuh tanggung jawab. Kuda-kudanya kuat dan gerakannya mantap.',
@@ -171,7 +175,8 @@ return [
 
         'klana' => [
             'name'        => 'Klana',
-            'icon'        => '👺',
+            'icon'        => 'klana',
+            'mask'        => '/img/masks/klana.png',
             'color'       => '#E85A20',
             'description' => 'Karakter dinamis dan angkara, melambangkan manusia yang dikuasai hawa nafsu.',
             'filosofi'    => 'Klana (Rahwana) menggambarkan puncak angkara murka - serakah, ambisius, dan penuh amarah. Gerakannya paling dinamis, kuat, dan menghentak.',
@@ -198,18 +203,18 @@ return [
     | `rule` is resolved by App\Services\AchievementService.
     */
     'achievements' => [
-        ['slug' => 'first_step',      'name' => 'Langkah Pertama',   'icon' => '🌟', 'desc' => 'Selesaikan sesi latihan pertama',          'rule' => 'sessions', 'value' => 1],
-        ['slug' => 'ten_sessions',    'name' => '10 Latihan',        'icon' => '🎯', 'desc' => 'Selesaikan 10 sesi latihan',               'rule' => 'sessions', 'value' => 10],
-        ['slug' => 'fifty_sessions',  'name' => '50 Latihan',        'icon' => '🏅', 'desc' => 'Selesaikan 50 sesi latihan',               'rule' => 'sessions', 'value' => 50],
-        ['slug' => 'streak_3',        'name' => '3 Hari Berturut',   'icon' => '🔥', 'desc' => 'Berlatih 3 hari berturut-turut',           'rule' => 'streak',   'value' => 3],
-        ['slug' => 'streak_7',        'name' => 'Seminggu Penuh',    'icon' => '⚡', 'desc' => 'Berlatih 7 hari berturut-turut',           'rule' => 'streak',   'value' => 7],
-        ['slug' => 'score_80',        'name' => 'Skor 80',           'icon' => '💪', 'desc' => 'Raih skor 80 dalam satu sesi',             'rule' => 'best_score', 'value' => 80],
-        ['slug' => 'score_90',        'name' => 'Nyaris Sempurna',   'icon' => '💯', 'desc' => 'Raih skor 90 dalam satu sesi',             'rule' => 'best_score', 'value' => 90],
-        ['slug' => 'master_panji',    'name' => 'Master Panji',      'icon' => '🎭', 'desc' => 'Rata-rata 85+ pada karakter Panji',        'rule' => 'karakter_avg', 'value' => 85, 'karakter' => 'panji'],
-        ['slug' => 'master_klana',    'name' => 'Master Klana',      'icon' => '👺', 'desc' => 'Rata-rata 85+ pada karakter Klana',        'rule' => 'karakter_avg', 'value' => 85, 'karakter' => 'klana'],
-        ['slug' => 'all_karakter',    'name' => 'Penjelajah Topeng', 'icon' => '🗺️', 'desc' => 'Coba kelima karakter topeng',              'rule' => 'karakter_variety', 'value' => 5],
-        ['slug' => 'top_10',          'name' => 'Top 10',            'icon' => '👑', 'desc' => 'Masuk 10 besar leaderboard',               'rule' => 'rank',     'value' => 10],
-        ['slug' => 'hour_practice',   'name' => 'Satu Jam Berlatih', 'icon' => '⏱️', 'desc' => 'Total 60 menit waktu latihan',             'rule' => 'minutes',  'value' => 60],
+        ['slug' => 'first_step',      'name' => 'Langkah Pertama',   'icon' => 'star',    'desc' => 'Selesaikan sesi latihan pertama',          'rule' => 'sessions', 'value' => 1],
+        ['slug' => 'ten_sessions',    'name' => '10 Latihan',        'icon' => 'target',  'desc' => 'Selesaikan 10 sesi latihan',               'rule' => 'sessions', 'value' => 10],
+        ['slug' => 'fifty_sessions',  'name' => '50 Latihan',        'icon' => 'medal',   'desc' => 'Selesaikan 50 sesi latihan',               'rule' => 'sessions', 'value' => 50],
+        ['slug' => 'streak_3',        'name' => '3 Hari Berturut',   'icon' => 'flame',   'desc' => 'Berlatih 3 hari berturut-turut',           'rule' => 'streak',   'value' => 3],
+        ['slug' => 'streak_7',        'name' => 'Seminggu Penuh',    'icon' => 'bolt',    'desc' => 'Berlatih 7 hari berturut-turut',           'rule' => 'streak',   'value' => 7],
+        ['slug' => 'score_80',        'name' => 'Skor 80',           'icon' => 'shield',  'desc' => 'Raih skor 80 dalam satu sesi',             'rule' => 'best_score', 'value' => 80],
+        ['slug' => 'score_90',        'name' => 'Nyaris Sempurna',   'icon' => 'award',   'desc' => 'Raih skor 90 dalam satu sesi',             'rule' => 'best_score', 'value' => 90],
+        ['slug' => 'master_panji',    'name' => 'Master Panji',      'icon' => 'panji',   'desc' => 'Rata-rata 85+ pada karakter Panji',        'rule' => 'karakter_avg', 'value' => 85, 'karakter' => 'panji'],
+        ['slug' => 'master_klana',    'name' => 'Master Klana',      'icon' => 'klana',   'desc' => 'Rata-rata 85+ pada karakter Klana',        'rule' => 'karakter_avg', 'value' => 85, 'karakter' => 'klana'],
+        ['slug' => 'all_karakter',    'name' => 'Penjelajah Topeng', 'icon' => 'compass', 'desc' => 'Coba kelima karakter topeng',              'rule' => 'karakter_variety', 'value' => 5],
+        ['slug' => 'top_10',          'name' => 'Top 10',            'icon' => 'crown',   'desc' => 'Masuk 10 besar leaderboard',               'rule' => 'rank',     'value' => 10],
+        ['slug' => 'hour_practice',   'name' => 'Satu Jam Berlatih', 'icon' => 'clock',   'desc' => 'Total 60 menit waktu latihan',             'rule' => 'minutes',  'value' => 60],
     ],
 
     /*

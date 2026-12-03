@@ -33,7 +33,7 @@ class LeaderboardController extends Controller
         $myRank = $myRow['rank'] ?? $this->fallbackRank($me, $selectedKarakter);
 
         $karakters = array_merge(
-            ['all' => ['name' => 'Semua', 'icon' => '🏆']],
+            ['all' => ['name' => 'Semua', 'icon' => 'trophy']],
             collect(config('citra.karakters', []))
                 ->map(fn ($k) => ['name' => $k['name'], 'icon' => $k['icon']])
                 ->all()

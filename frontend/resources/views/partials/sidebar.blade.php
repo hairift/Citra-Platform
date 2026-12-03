@@ -2,14 +2,14 @@
 @php
     $navUser = Auth::user();
     $navItems = [
-        ['route' => 'dashboard',   'icon' => '🏠', 'label' => 'Dashboard'],
-        ['route' => 'practice',    'icon' => '🎭', 'label' => 'Mode Latihan'],
-        ['route' => 'tutorial',    'icon' => '📚', 'label' => 'Tutorial'],
-        ['route' => 'dataset',     'icon' => '🧠', 'label' => 'Dataset AI'],
-        ['route' => 'leaderboard', 'icon' => '🏆', 'label' => 'Leaderboard'],
-        ['route' => 'history',     'icon' => '📜', 'label' => 'Riwayat'],
-        ['route' => 'profile',     'icon' => '👤', 'label' => 'Profil'],
-        ['route' => 'settings',    'icon' => '⚙️', 'label' => 'Pengaturan'],
+        ['route' => 'dashboard',   'icon' => 'dashboard',   'label' => 'Dashboard'],
+        ['route' => 'practice',    'icon' => 'mask',        'label' => 'Mode Latihan'],
+        ['route' => 'tutorial',    'icon' => 'book',        'label' => 'Tutorial'],
+        ['route' => 'dataset',     'icon' => 'database',    'label' => 'Dataset AI'],
+        ['route' => 'leaderboard', 'icon' => 'trophy',      'label' => 'Leaderboard'],
+        ['route' => 'history',     'icon' => 'history',     'label' => 'Riwayat'],
+        ['route' => 'profile',     'icon' => 'user',        'label' => 'Profil'],
+        ['route' => 'settings',    'icon' => 'sliders',     'label' => 'Pengaturan'],
     ];
 @endphp
 
@@ -40,11 +40,17 @@
 
     .sidebar-logo-icon {
         width: 40px; height: 40px;
-        background: linear-gradient(135deg, #E85A20 0%, #FF8C42 100%);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(232, 90, 32, 0.42);
         border-radius: 11px;
         display: flex; align-items: center; justify-content: center;
-        font-weight: 800; color: #fff; font-size: 1.05rem;
+        padding: 3px;
         flex-shrink: 0;
+    }
+    .sidebar-logo-icon img {
+        width: 100%; height: 100%;
+        object-fit: contain;
+        display: block;
     }
 
     .sidebar-nav { list-style: none; flex: 1; }
@@ -167,16 +173,21 @@
 
 <aside class="app-sidebar" id="appSidebar">
     <a href="{{ route('dashboard') }}" class="sidebar-logo">
-        <div class="sidebar-logo-icon">C</div>
+        <div class="sidebar-logo-icon">
+            <img src="{{ asset('img/logo-citra.png') }}" alt="CITRA Topeng Cirebon" width="34" height="34">
+        </div>
         <span>CITRA</span>
     </a>
 
     <ul class="sidebar-nav">
         @foreach ($navItems as $item)
+            @php $isActive = request()->routeIs($item['route']) || request()->routeIs($item['route'].'.*'); @endphp
             <li class="sidebar-nav-item">
                 <a href="{{ route($item['route']) }}"
-                   class="sidebar-nav-link {{ request()->routeIs($item['route']) || request()->routeIs($item['route'].'.*') ? 'active' : '' }}">
-                    <span class="sidebar-nav-icon">{{ $item['icon'] }}</span>
+                   class="sidebar-nav-link {{ $isActive ? 'active' : '' }}">
+                    <span class="sidebar-nav-icon" style="display:inline-flex;align-items:center;justify-content:center;">
+                        {!! \App\Support\CitraIcon::render($item['icon'], 18, $isActive ? '#FFFFFF' : null) !!}
+                    </span>
                     {{ $item['label'] }}
                 </a>
             </li>
@@ -203,7 +214,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="sidebar-logout">
-                <span>🚪</span> Keluar
+                <x-citra-icon name="logout" :size="16" color="currentColor" /> Keluar
             </button>
         </form>
     </div>

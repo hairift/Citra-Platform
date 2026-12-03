@@ -328,7 +328,7 @@ def keyframe_at(keyframes: List[Dict], timestamp: float) -> Optional[Dict]:
 
 
 def notify(user_id: int, ntype: str, title: str, message: str = '',
-           icon: str = '🔔', link: Optional[str] = None) -> None:
+           icon: str = 'bell', link: Optional[str] = None) -> None:
     """Best-effort in-app notification; never breaks the caller."""
     try:
         db.session.add(CitraNotification(
@@ -490,6 +490,19 @@ def start_practice():
     })
 
 
+@app.route('/api/practice/discard', methods=['POST'])
+@jwt_required()
+def discard_practice():
+    user_id = current_user_id()
+    data = request.get_json(silent=True) or {}
+    session_id = data.get('session_id')
+    if session_id and AI.get('registry'):
+        evaluator = AI['registry'].get(session_id)
+        if evaluator is not None and evaluator.user_id == user_id:
+            AI['registry'].pop(session_id)
+    return ok({'discarded': True})
+
+
 @app.route('/api/practice/end', methods=['POST'])
 @jwt_required()
 @require_ai
@@ -584,7 +597,7 @@ def _apply_session_to_user(user: User, session: PracticeSession) -> None:
         user.level = new_level
         notify(user.id, 'system', f'Naik level: {new_level}!',
                f'Selamat, level Anda naik dari {old} menjadi {new_level}.',
-               icon='🎖️', link='/profile')
+               icon='level_up', link='/profile')
 
 
 def _update_leaderboard(user_id: int, karakter: str, score: float) -> None:
@@ -613,7 +626,7 @@ def _update_leaderboard(user_id: int, karakter: str, score: float) -> None:
         if row.user_id == user_id and idx <= 10:
             notify(user_id, 'leaderboard', f'Peringkat #{idx} di {karakter.title()}!',
                    f'Skor terbaik Anda {score:.1f} menempatkan Anda di peringkat {idx}.',
-                   icon='🏆', link='/leaderboard')
+                   icon='trophy', link='/leaderboard')
 
 
 def _update_gerakan_progress(user_id: int, karakter: str,

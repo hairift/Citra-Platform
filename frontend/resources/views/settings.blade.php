@@ -33,14 +33,16 @@
 <div class="container-narrow">
 
     <div class="page-header">
-        <h1>⚙️ Pengaturan</h1>
+        <h1 style="display:flex;align-items:center;gap:0.55rem;">
+            <x-citra-icon name="sliders" :size="26" /> Pengaturan
+        </h1>
         <p>Preferensi ini otomatis diterapkan pada Mode Latihan.</p>
     </div>
 
     {{-- ============ AI BACKEND STATUS ============ --}}
     <div class="panel mb-3">
         <div class="panel-header" style="margin-bottom:0.85rem;">
-            <h3 class="section-title">🤖 Server AI</h3>
+            <h3 class="section-title"><x-citra-icon name="activity" :size="18" /> Server AI</h3>
             @if ($aiHealth)
                 <span class="badge badge-success">● Aktif</span>
             @else
@@ -69,13 +71,13 @@
             @php $deep = $aiHealth['deep_models'] ?? []; @endphp
             <div class="row mt-2">
                 <span class="badge {{ ($deep['gerakan_classifier'] ?? false) ? 'badge-success' : 'badge-soft' }}">
-                    LSTM Gerakan {{ ($deep['gerakan_classifier'] ?? false) ? '✓' : '—' }}
+                    LSTM Gerakan {{ ($deep['gerakan_classifier'] ?? false) ? 'Aktif' : '-' }}
                 </span>
                 <span class="badge {{ ($deep['pose_autoencoder'] ?? false) ? 'badge-success' : 'badge-soft' }}">
-                    Autoencoder {{ ($deep['pose_autoencoder'] ?? false) ? '✓' : '—' }}
+                    Autoencoder {{ ($deep['pose_autoencoder'] ?? false) ? 'Aktif' : '-' }}
                 </span>
                 <span class="badge {{ ($deep['tempo_regressor'] ?? false) ? 'badge-success' : 'badge-soft' }}">
-                    Tempo CNN {{ ($deep['tempo_regressor'] ?? false) ? '✓' : '—' }}
+                    Tempo CNN {{ ($deep['tempo_regressor'] ?? false) ? 'Aktif' : '-' }}
                 </span>
             </div>
         @else
@@ -86,7 +88,7 @@
                 membutuhkan server ini.
             </p>
             <div class="alert alert-info mt-2" style="margin-bottom:0;">
-                <span>💡</span>
+                <span style="display:inline-flex;flex-shrink:0;"><x-citra-icon name="info" :size="18" /></span>
                 <div>
                     Jalankan di terminal:<br>
                     <code>cd backend</code><br>
@@ -103,7 +105,7 @@
 
         {{-- Camera & display --}}
         <div class="panel mb-3">
-            <h3 class="section-title mb-2">📹 Kamera & Tampilan</h3>
+            <h3 class="section-title mb-2"><x-citra-icon name="camera" :size="18" color="#60A5FA" /> Kamera & Tampilan</h3>
 
             <div class="setting-item">
                 <div class="setting-info">
@@ -161,7 +163,7 @@
 
         {{-- Audio --}}
         <div class="panel mb-3">
-            <h3 class="section-title mb-2">🔊 Audio</h3>
+            <h3 class="section-title mb-2"><x-citra-icon name="speaker" :size="18" /> Audio</h3>
 
             <div class="setting-item">
                 <div class="setting-info">
@@ -203,7 +205,7 @@
 
         {{-- Practice --}}
         <div class="panel mb-3">
-            <h3 class="section-title mb-2">🎭 Latihan</h3>
+            <h3 class="section-title mb-2"><x-citra-icon name="mask" :size="18" /> Latihan</h3>
 
             <div class="setting-item">
                 <div class="setting-info">
@@ -263,7 +265,7 @@
 
         {{-- Notifications --}}
         <div class="panel mb-3">
-            <h3 class="section-title mb-2">🔔 Notifikasi</h3>
+            <h3 class="section-title mb-2"><x-citra-icon name="bell" :size="18" /> Notifikasi</h3>
 
             <div class="setting-item">
                 <div class="setting-info">
@@ -306,27 +308,29 @@
         </div>
 
         <div class="text-center mb-3">
-            <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
+            <button type="submit" class="btn btn-primary"><x-citra-icon name="check" :size="16" color="#FFFFFF" /> Simpan Pengaturan</button>
         </div>
     </form>
 
     {{-- ============ DATA ============ --}}
     <div class="panel mb-3">
-        <h3 class="section-title mb-2">📦 Data Saya</h3>
+        <h3 class="section-title mb-2"><x-citra-icon name="database" :size="18" /> Data Saya</h3>
         <div class="setting-item">
             <div class="setting-info">
                 <h4>Ekspor Data Latihan</h4>
                 <p>Unduh seluruh riwayat latihan Anda dalam format JSON.</p>
             </div>
             <div class="setting-control">
-                <a href="{{ route('settings.export') }}" class="btn btn-secondary btn-sm">⬇ Unduh JSON</a>
+                <a href="{{ route('settings.export') }}" class="btn btn-secondary btn-sm">
+                    <x-citra-icon name="download" :size="14" color="#FFFFFF" /> Unduh JSON
+                </a>
             </div>
         </div>
     </div>
 
     {{-- ============ DANGER ZONE ============ --}}
     <div class="panel danger-zone">
-        <h3 class="section-title mb-2">⚠️ Zona Bahaya</h3>
+        <h3 class="section-title mb-2"><x-citra-icon name="warning" :size="18" /> Zona Bahaya</h3>
 
         <div class="setting-item">
             <div class="setting-info">

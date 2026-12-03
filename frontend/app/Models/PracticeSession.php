@@ -68,7 +68,7 @@ class PracticeSession extends Model
 
     public function getKarakterIconAttribute(): string
     {
-        return config("citra.karakters.{$this->karakter}.icon", '🎭');
+        return config("citra.karakters.{$this->karakter}.icon", 'mask');
     }
 
     /**

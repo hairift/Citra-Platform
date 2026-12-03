@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CITRA - platform pembelajaran Tari Topeng Cirebon berbasis deep learning dan motion analysis. Dapatkan penilaian Wiraga, Wirama, dan Wirasa secara real-time.">
-    <title>CITRA — Pelestarian Tari Topeng Cirebon dengan AI</title>
+    <title>CITRA | Pelestarian Tari Topeng Cirebon dengan AI</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-citra.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -25,12 +26,13 @@
         html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Poppins', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background: var(--bg-dark);
             color: var(--text-white);
             line-height: 1.6;
             overflow-x: hidden;
         }
+        :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
 
         a { text-decoration: none; color: inherit; }
 
@@ -59,17 +61,19 @@
         }
         .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.2rem; }
         .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, #E85A20, #FF8C42);
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(232,90,32,0.45);
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 800;
+            padding: 3px;
         }
+        .logo-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .nav-links { display: flex; gap: 2rem; list-style: none; }
         .nav-links a { color: var(--text-gray); font-size: 0.9rem; transition: color 0.25s; }
         .nav-links a:hover { color: var(--primary-orange); }
         .nav-buttons { display: flex; gap: 0.65rem; align-items: center; }
-        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+        .mobile-menu-btn { display: none; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 9px; width: 40px; height: 40px; color: #fff; cursor: pointer; align-items: center; justify-content: center; }
 
         /* ===== HERO ===== */
         .hero {
@@ -101,7 +105,12 @@
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .tech-card:hover { transform: translateY(-6px); border-color: rgba(232,90,32,0.45); }
-        .tech-icon { font-size: 2.4rem; margin-bottom: 0.9rem; }
+        .tech-icon {
+            width: 56px; height: 56px; margin: 0 auto 1rem;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+        }
         .tech-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
         .tech-card p { color: var(--text-gray); font-size: 0.87rem; }
 
@@ -113,7 +122,10 @@
             transition: all 0.3s ease;
         }
         .karakter-card:hover { transform: translateY(-6px); }
-        .karakter-card .ico { font-size: 2.9rem; margin-bottom: 0.75rem; }
+        .karakter-card .ico {
+            width: 82px; height: 82px; margin: 0 auto 0.85rem;
+            display: flex; align-items: center; justify-content: center;
+        }
         .karakter-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
         .karakter-card p { color: var(--text-gray); font-size: 0.83rem; line-height: 1.6; }
         .karakter-card .tag {
@@ -134,7 +146,7 @@
         }
         .step h4 { font-size: 0.98rem; margin-bottom: 0.35rem; }
         .step p { color: var(--text-gray); font-size: 0.82rem; }
-        .step-arrow { font-size: 1.6rem; color: var(--primary-orange); }
+        .step-arrow { color: var(--primary-orange); display: inline-flex; align-items: center; justify-content: center; }
 
         /* ===== ASPEK ===== */
         .aspek-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
@@ -168,12 +180,21 @@
 
         @media (max-width: 900px) {
             .nav-links { display: none; }
-            .mobile-menu-btn { display: block; }
+            .nav-links.open {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; gap: 0.25rem; padding: 1rem 5%;
+                background: rgba(13,13,13,0.98); border-bottom: 1px solid rgba(255,255,255,0.08);
+            }
+            .nav-links.open a { display: block; padding: 0.5rem 0; }
+            .mobile-menu-btn { display: inline-flex; }
             .hero { flex-direction: column; text-align: center; padding-top: 7rem; }
             .hero-description { margin-left: auto; margin-right: auto; }
             .hero-buttons, .hero-stats { justify-content: center; }
             .dancer-image { width: min(300px, 70vw); }
             .step-arrow { transform: rotate(90deg); }
+        }
+        @media (max-width: 480px) {
+            .nav-buttons .btn { padding: 0.55rem 0.9rem; font-size: 0.82rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -186,7 +207,9 @@
 
 <nav class="navbar">
     <a href="{{ url('/') }}" class="logo">
-        <div class="logo-icon">C</div>
+        <div class="logo-icon">
+            <img src="{{ asset('img/logo-citra.png') }}" alt="Logo Topeng Panji CITRA" width="32" height="32">
+        </div>
         <span>CITRA</span>
     </a>
 
@@ -207,7 +230,9 @@
         @endauth
     </div>
 
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+        <x-citra-icon name="menu" :size="20" color="#FFFFFF" />
+    </button>
 </nav>
 
 {{-- ===== HERO ===== --}}
@@ -221,11 +246,15 @@
         </p>
         <div class="hero-buttons">
             @auth
-                <a href="{{ route('practice') }}" class="btn btn-primary">🎭 Mulai Latihan</a>
+                <a href="{{ route('practice') }}" class="btn btn-primary">
+                    <x-citra-icon name="play" :size="16" color="#FFFFFF" /> Mulai Latihan
+                </a>
             @else
-                <a href="{{ route('register') }}" class="btn btn-primary">🎭 Mulai Belajar Gratis</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">
+                    <x-citra-icon name="play" :size="16" color="#FFFFFF" /> Mulai Belajar Gratis
+                </a>
             @endauth
-            <a href="#cara-kerja" class="btn btn-outline">Lihat Cara Kerja →</a>
+            <a href="#cara-kerja" class="btn btn-outline">Lihat Cara Kerja</a>
         </div>
 
         <div class="hero-stats">
@@ -249,7 +278,7 @@
     </div>
 
     <div class="hero-image fade-in delay-2">
-        <img src="{{ asset('img/Orang_nari.png') }}" alt="Penari Topeng Cirebon" class="dancer-image">
+        <img src="{{ asset('img/Orang_nari.png') }}" alt="Penari Topeng Cirebon" width="500" height="500" class="dancer-image">
     </div>
 </section>
 
@@ -263,22 +292,22 @@
 
     <div class="tech-grid">
         <div class="tech-card fade-in delay-1">
-            <div class="tech-icon">🦴</div>
+            <div class="tech-icon"><x-citra-icon name="activity" :size="26" color="#E85A20" /></div>
             <h3>Deteksi Pose Presisi</h3>
             <p>MediaPipe Holistic melacak 33 titik sendi tubuh dan 42 titik tangan pada setiap frame.</p>
         </div>
         <div class="tech-card fade-in delay-2">
-            <div class="tech-icon">📐</div>
+            <div class="tech-icon"><x-citra-icon name="angle" :size="26" color="#60A5FA" /></div>
             <h3>Analisis 12 Sudut Sendi</h3>
             <p>Setiap sudut persendian dibandingkan dengan referensi maestro dengan toleransi terukur.</p>
         </div>
         <div class="tech-card fade-in delay-3">
-            <div class="tech-icon">🧠</div>
+            <div class="tech-icon"><x-citra-icon name="layers" :size="26" color="#A78BFA" /></div>
             <h3>Deep Learning</h3>
             <p>Bi-LSTM mengenali fase gerakan, autoencoder menilai kemiripan dengan gaya maestro.</p>
         </div>
         <div class="tech-card fade-in delay-4">
-            <div class="tech-icon">🎵</div>
+            <div class="tech-icon"><x-citra-icon name="music" :size="26" color="#FBBF24" /></div>
             <h3>Sinkronisasi Gamelan</h3>
             <p>Deteksi ketukan gong dan kenong untuk menilai ketepatan irama tarian.</p>
         </div>
@@ -294,7 +323,7 @@
 
     <div class="aspek-grid">
         <div class="aspek-card fade-in delay-1">
-            <h3>🦵 Wiraga</h3>
+            <h3><x-citra-icon name="activity" :size="20" color="#22C55E" /> Wiraga</h3>
             <p>
                 Ketepatan gerak dan bentuk tubuh. Dinilai dari sudut persendian,
                 proporsi postur, dan kesesuaian urutan gerakan dengan pakem
@@ -303,7 +332,7 @@
             <div class="bar" style="background: linear-gradient(90deg,#22C55E,#4ADE80);"></div>
         </div>
         <div class="aspek-card fade-in delay-2">
-            <h3>🥁 Wirama</h3>
+            <h3><x-citra-icon name="music" :size="20" color="#3B82F6" /> Wirama</h3>
             <p>
                 Keselarasan gerak dengan irama gamelan. Dinilai dari ketepatan
                 aksen gerakan terhadap ketukan dan kesesuaian tempo dengan
@@ -312,7 +341,7 @@
             <div class="bar" style="background: linear-gradient(90deg,#3B82F6,#60A5FA);"></div>
         </div>
         <div class="aspek-card fade-in delay-3">
-            <h3>🎭 Wirasa</h3>
+            <h3><x-citra-icon name="mask" :size="20" color="#A855F7" /> Wirasa</h3>
             <p>
                 Penghayatan dan pembawaan karakter. Dinilai dari sikap kepala,
                 bukaan badan, dan kestabilan - karena topeng menutup wajah,
@@ -327,7 +356,7 @@
 <section class="section" id="karakter">
     <h2 class="section-title">Lima Karakter Topeng Cirebon</h2>
     <p class="section-sub">
-        Panca Wanda - lima wajah yang menggambarkan perjalanan hidup manusia,
+        Panca Wanda: lima wajah yang menggambarkan perjalanan hidup manusia,
         dari kesucian bayi hingga puncak angkara murka.
     </p>
 
@@ -335,7 +364,9 @@
         @foreach ($karakters as $slug => $meta)
             <div class="karakter-card fade-in delay-{{ min($loop->iteration, 4) }}"
                  style="border-color: {{ $meta['color'] }}33;">
-                <div class="ico">{{ $meta['icon'] }}</div>
+                <div class="ico">
+                    <x-karakter-mask :slug="$slug" :size="76" :alt="'Topeng '.$meta['name']" />
+                </div>
                 <h3 style="color: {{ $meta['color'] }};">{{ $meta['name'] }}</h3>
                 <p>{{ $meta['description'] }}</p>
                 <span class="tag">{{ $meta['difficulty'] }} · {{ count($meta['gerakan']) }} gerakan</span>
@@ -351,25 +382,25 @@
 
     <div class="steps-container">
         <div class="step fade-in delay-1">
-            <div class="step-icon">📹</div>
+            <div class="step-icon"><x-citra-icon name="camera" :size="30" color="#E85A20" /></div>
             <h4>1. Nyalakan Kamera</h4>
             <p>Berdiri di depan kamera, pastikan seluruh badan terlihat.</p>
         </div>
-        <span class="step-arrow">→</span>
+        <span class="step-arrow"><x-citra-icon name="chevron_r" :size="22" color="#E85A20" /></span>
         <div class="step fade-in delay-2">
-            <div class="step-icon">🦴</div>
+            <div class="step-icon"><x-citra-icon name="activity" :size="30" color="#34D399" /></div>
             <h4>2. AI Melacak Sendi</h4>
             <p>33 titik sendi dilacak real-time, 12 sudut dihitung tiap frame.</p>
         </div>
-        <span class="step-arrow">→</span>
+        <span class="step-arrow"><x-citra-icon name="chevron_r" :size="22" color="#E85A20" /></span>
         <div class="step fade-in delay-3">
-            <div class="step-icon">⚖️</div>
+            <div class="step-icon"><x-citra-icon name="balance" :size="30" color="#60A5FA" /></div>
             <h4>3. Dibandingkan Maestro</h4>
-            <p>Pose Anda diadu dengan dataset gerakan maestro asli.</p>
+            <p>Pose Anda dicocokkan dengan dataset gerakan maestro asli.</p>
         </div>
-        <span class="step-arrow">→</span>
+        <span class="step-arrow"><x-citra-icon name="chevron_r" :size="22" color="#E85A20" /></span>
         <div class="step fade-in delay-4">
-            <div class="step-icon">💡</div>
+            <div class="step-icon"><x-citra-icon name="check" :size="30" color="#FBBF24" /></div>
             <h4>4. Feedback Instan</h4>
             <p>Koreksi spesifik per sendi, langsung saat Anda menari.</p>
         </div>
@@ -386,13 +417,13 @@
     @auth
         <a href="{{ route('practice') }}" class="btn btn-dark">Lanjutkan Latihan</a>
     @else
-        <a href="{{ route('register') }}" class="btn btn-dark">Daftar Sekarang — Gratis</a>
+        <a href="{{ route('register') }}" class="btn btn-dark">Daftar Gratis Sekarang</a>
     @endauth
 </section>
 
 <footer class="footer">
     <p class="footer-copyright">
-        © {{ date('Y') }} CITRA — Pengembangan Platform Berbasis Deep Learning dan
+        © {{ date('Y') }} CITRA | Pengembangan Platform Berbasis Deep Learning dan
         Motion Analysis untuk Pelestarian Tari Topeng Cirebon
     </p>
     <div class="footer-links">
@@ -404,16 +435,18 @@
 </footer>
 
 <script>
-    // Mobile nav: reveal the links inline rather than leaving the button dead.
-    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    (function () {
+        const btn = document.getElementById('mobileMenuBtn');
         const links = document.querySelector('.nav-links');
-        const shown = links.style.display === 'flex';
-        Object.assign(links.style, shown ? { display: '' } : {
-            display: 'flex', position: 'absolute', top: '100%', left: 0, right: 0,
-            flexDirection: 'column', gap: '0.25rem', padding: '1rem 5%',
-            background: 'rgba(13,13,13,0.98)', borderBottom: '1px solid rgba(255,255,255,0.07)',
-        });
-    });
+        if (!btn || !links) return;
+        const setMenu = (open) => {
+            links.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        };
+        btn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+        links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    })();
 </script>
 </body>
 </html>

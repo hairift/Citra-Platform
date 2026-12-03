@@ -249,7 +249,7 @@ class CitraNotification(db.Model):
     type = db.Column(db.String(40), nullable=False)
     title = db.Column(db.String(150), nullable=False)
     message = db.Column(db.String(500), nullable=True)
-    icon = db.Column(db.String(16), default='🔔')
+    icon = db.Column(db.String(16), default='bell')
     link = db.Column(db.String(255), nullable=True)
     read_at = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)

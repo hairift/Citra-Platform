@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>CITRA - Masuk</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>CITRA | Masuk</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-citra.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -17,7 +18,7 @@
             --error-red: #EF4444;
         }
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0a05 100%);
             min-height: 100vh;
             display: flex;
@@ -25,36 +26,40 @@
             justify-content: center;
             padding: 2rem;
         }
+        :focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 2px; }
+        button { cursor: pointer; }
         .auth-container {
             width: 100%;
             max-width: 420px;
             background: var(--bg-card);
             border-radius: 24px;
             padding: 2.5rem;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.06);
             box-shadow: 0 25px 50px rgba(0,0,0,0.5);
         }
         .logo {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             margin-bottom: 2rem;
             color: var(--text-white);
             text-decoration: none;
         }
         .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #E85A20 0%, #FF8C42 100%);
+            width: 46px;
+            height: 46px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(232,90,32,0.45);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            padding: 4px;
         }
+        .logo-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .auth-title {
             text-align: center;
             font-size: 1.5rem;
@@ -155,22 +160,37 @@
             font-size: 0.85rem;
         }
         .forgot-link {
-            display: block;
-            text-align: right;
+            display: inline-block;
+            background: none;
+            border: none;
+            font-family: inherit;
             color: var(--primary-orange);
             font-size: 0.85rem;
             margin-top: 0.5rem;
-            text-decoration: none;
+            padding: 0;
         }
-        .forgot-link:hover {
-            text-decoration: underline;
+        .forgot-link:hover { text-decoration: underline; }
+        .info-modal {
+            position: fixed; inset: 0; z-index: 500;
+            background: rgba(0,0,0,0.75);
+            display: none; align-items: center; justify-content: center; padding: 1.5rem;
         }
+        .info-modal.open { display: flex; }
+        .info-card {
+            background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; max-width: 400px; width: 100%; padding: 1.5rem;
+            color: var(--text-white);
+        }
+        .info-card h2 { font-size: 1.05rem; margin-bottom: 0.55rem; }
+        .info-card p { font-size: 0.86rem; color: var(--text-gray); line-height: 1.6; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
     <div class="auth-container">
         <a href="{{ url('/') }}" class="logo">
-            <div class="logo-icon">C</div>
+            <div class="logo-icon">
+                <img src="{{ asset('img/logo-citra.png') }}" alt="Logo Topeng Panji CITRA" width="38" height="38">
+            </div>
             <span>CITRA</span>
         </a>
 
@@ -188,13 +208,15 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
             <div class="form-group">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-input" placeholder="nama@email.com" value="{{ old('email') }}" required>
+                <label class="form-label" for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" name="email" class="form-input" placeholder="nama@email.com" value="{{ old('email') }}" required autocomplete="email">
             </div>
             <div class="form-group">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-input" placeholder="Masukkan password" required>
-                <a href="#" class="forgot-link">Lupa password?</a>
+                <label class="form-label" for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" name="password" class="form-input" placeholder="Masukkan password" required autocomplete="current-password">
+                <div style="text-align:right;">
+                    <button type="button" class="forgot-link" id="forgotBtn">Lupa password?</button>
+                </div>
             </div>
             <button type="submit" class="btn btn-primary">Masuk</button>
         </form>
@@ -205,5 +227,22 @@
             Belum punya akun? <a href="{{ route('register') }}">Daftar Sekarang</a>
         </div>
     </div>
+
+    <div class="info-modal" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+        <div class="info-card">
+            <h2 id="forgotTitle">Bantuan Reset Password</h2>
+            <p>Hubungi pengelola platform atau ubah password langsung melalui menu Pengaturan setelah masuk. Untuk lingkungan lokal, reset password akun demo dapat dilakukan lewat seeder atau artisan tinker.</p>
+            <button type="button" class="btn btn-primary" id="forgotClose">Mengerti</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const modal = document.getElementById('forgotModal');
+            document.getElementById('forgotBtn')?.addEventListener('click', () => modal?.classList.add('open'));
+            document.getElementById('forgotClose')?.addEventListener('click', () => modal?.classList.remove('open'));
+            modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('open'); });
+        })();
+    </script>
 </body>
 </html>
