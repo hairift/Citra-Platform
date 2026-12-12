@@ -8,6 +8,7 @@ use App\Models\PracticeSession;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -317,11 +318,13 @@ class StatsService
     /** Aggregate platform stats for the public landing page. */
     public function platformStats(): array
     {
-        return [
-            'users'     => User::count(),
-            'sessions'  => PracticeSession::count(),
-            'minutes'   => (int) floor((PracticeSession::sum('duration') ?: 0) / 60),
-            'karakters' => count(config('citra.karakters', [])),
-        ];
+        return Cache::remember('citra.platform_stats', 30, function () {
+            return [
+                'users'     => User::count(),
+                'sessions'  => PracticeSession::count(),
+                'minutes'   => (int) floor((PracticeSession::sum('duration') ?: 0) / 60),
+                'karakters' => count(config('citra.karakters', [])),
+            ];
+        });
     }
 }

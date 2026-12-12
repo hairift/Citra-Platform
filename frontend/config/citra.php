@@ -20,8 +20,8 @@ return [
     |----------------------------------------------------------------------
     */
     'ai' => [
-        'url'     => env('CITRA_AI_URL', 'http://localhost:5000'),
-        'ws_url'  => env('CITRA_AI_WS_URL', 'http://localhost:5000'),
+        'url'     => env('CITRA_AI_URL', 'http://127.0.0.1:5000'),
+        'ws_url'  => env('CITRA_AI_WS_URL', 'http://127.0.0.1:5000'),
         'timeout' => (int) env('CITRA_AI_TIMEOUT', 8),
 
         // Must match JWT_SECRET_KEY in backend/.env. Laravel mints a

@@ -295,8 +295,8 @@ DB_DATABASE=citra_db
 DB_USERNAME=root
 DB_PASSWORD=
 
-CITRA_AI_URL=http://localhost:5000
-CITRA_AI_WS_URL=http://localhost:5000
+CITRA_AI_URL=http://127.0.0.1:5000
+CITRA_AI_WS_URL=http://127.0.0.1:5000
 ```
 
 **Jalankan migrasi + seeder:**
@@ -583,6 +583,14 @@ cd backend && venv\Scripts\activate && python app.py
 Migrasi Laravel belum dijalankan:
 ```powershell
 cd frontend && php artisan migrate --seed
+```
+
+### `Maximum execution time of 30 seconds exceeded` pada Windows
+Jika PHP built-in server (`php artisan serve`) lambat saat *cold start* karena ratusan berkas Composer belum di-cache, aktifkan ekstensi OPcache di `php.ini` (`zend_extension=opcache` dan `opcache.enable=1`), naikkan `max_execution_time = 120`, lalu optimalkan autoloader dan cache view:
+```powershell
+cd frontend
+composer dump-autoload --optimize
+php artisan view:cache
 ```
 
 ### Kamera tidak bisa diakses

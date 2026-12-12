@@ -23,7 +23,7 @@ class AiBackendService
 
     public function __construct()
     {
-        $this->baseUrl = rtrim(config('citra.ai.url', 'http://localhost:5000'), '/');
+        $this->baseUrl = rtrim(config('citra.ai.url', 'http://127.0.0.1:5000'), '/');
         $this->timeout = (int) config('citra.ai.timeout', 8);
     }
 
@@ -58,7 +58,7 @@ class AiBackendService
     public function health(): ?array
     {
         try {
-            $response = Http::timeout(min($this->timeout, 4))
+            $response = Http::timeout(min($this->timeout, 2))
                 ->acceptJson()
                 ->get($this->url('/api/health'));
 
