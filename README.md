@@ -52,8 +52,7 @@ progres 7 hari terakhir, dan penguasaan lima karakter.
 
 ### Mode Latihan
 
-Antarmuka penilaian gerakan real-time: umpan kamera, skor Wiraga·Wirama·Wirasa,
-statistik sesi, pemilih fokus gerakan, dan umpan balik per-sendi.
+Antarmuka penilaian gerakan real-time: tampilan split-screen kamera pengguna dengan pelacakan titik sendi MediaPipe Holistic bersama video maestro, skor Wiraga·Wirama·Wirasa, statistik sesi, pemilih fokus gerakan, dan umpan balik per-sendi.
 
 ![Mode Latihan CITRA](docs/images/web-latihan.png)
 
